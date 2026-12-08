@@ -1,0 +1,523 @@
+/* ---------- Layout ---------- */
+.builder {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: #000;
+  overflow-x: hidden;
+}
+
+.builder *,
+.builder *::before,
+.builder *::after {
+  box-sizing: border-box;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 60px;
+}
+
+/* ---------- Empty slot ---------- */
+.slot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 90px;
+  min-width: 0;
+}
+
+.emptyBox {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  border: 2px dashed #d1d5db;
+  background: #f9fafb;
+  font-size: 32px;
+  font-weight: 300;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.emptyBox:hover {
+  border-color: #d4a017;
+  color: #d4a017;
+}
+
+.emptyLabel {
+  flex: 1;
+  min-width: 0;
+  color: #9ca3af;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.addMoreBtn {
+  background: #000;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.addMoreBtn:hover {
+  opacity: 0.8;
+}
+
+/* ---------- Filled slot ---------- */
+.slotFilled {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.slotTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.slotImg {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid #d4a017;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  background: #f3f4f6;
+  font-size: 10px; /* keeps broken-image alt text small */
+}
+
+.slotInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.slotName {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.slotLabel {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-top: 6px;
+}
+
+.slotPrice {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #d4a017;
+}
+
+.slotActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.changeBtn {
+  background: transparent;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.changeBtn:hover {
+  border-color: #000;
+  color: #000;
+}
+
+.removeBtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #9ca3af;
+  font-family: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.removeBtn:hover {
+  color: #b91c1c;
+}
+
+/* ---------- Per-slot options ---------- */
+.slotOptions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 18px;
+  padding-left: 106px; /* image width + gap, lines up under the name */
+  min-width: 0;
+}
+
+.optionCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.optionLabel {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.slotSelect {
+  height: 34px;
+  min-width: 110px;
+  padding: 0 10px;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.slotSizeBtns {
+  display: flex;
+  flex-wrap: wrap; /* Large drops to a second row instead of being clipped */
+  gap: 6px;
+  max-width: 260px;
+}
+
+.slotSizeBtn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #374151;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.slotSizeBtn.sizeActive {
+  background: #000;
+  color: #fff;
+}
+
+.slotQty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.slotQty button {
+  border: 0;
+  background: none;
+  font-size: 14px;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.errorMessage {
+  color: #b91c1c;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* ---------- Footer ---------- */
+.divider {
+  border: 0;
+  border-top: 1px solid #eee;
+  margin: 44px 0 32px;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.priceBox {
+  border: 1px solid #000;
+  padding: 16px 44px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footerRight {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 114px;
+  border: 1px solid #e5e7eb;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+
+.qty button {
+  border: 0;
+  background: none;
+  font-size: 16px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+.addToBag {
+  background: #000;
+  color: #fff;
+  border: 0;
+  padding: 20px 44px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.addToBag:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.addToBag:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.hint {
+  margin-top: 14px;
+  text-align: right;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* ---------- Picker modal ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal {
+  position: relative;
+  background: #fff;
+  border: 1px solid #d4a017;
+  padding: 36px 32px 32px;
+  width: min(580px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.closeX {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.modalTitle {
+  text-align: center;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0;
+  padding: 0 24px;
+}
+
+.modalSub {
+  text-align: center;
+  color: #6b7280;
+  font-size: 14px;
+  margin: 10px 0 28px;
+}
+
+.pickGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pickCard {
+  border: 1px solid #ddd;
+  padding: 24px 16px 20px;
+  text-align: center;
+}
+
+.pickImg {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid #d4a017;
+  background: #f3f4f6;
+}
+
+.pickName {
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 14px;
+}
+
+.pickPrice {
+  color: #6b7280;
+  font-size: 12px;
+  margin: 6px 0 16px;
+}
+
+.selectBtn {
+  background: #000;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 28px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.selectBtn:hover {
+  opacity: 0.8;
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 900px) {
+  .slotGrid {
+    gap: 32px 32px;
+  }
+}
+
+@media (max-width: 720px) {
+  .builder {
+    padding: 24px 16px 48px;
+  }
+
+  .slotGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .slotOptions {
+    padding-left: 0; /* options go full width under the image on small screens */
+  }
+
+  .slotImg,
+  .emptyBox {
+    width: 72px;
+    height: 72px;
+  }
+
+  .footer,
+  .footerRight {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .priceBox,
+  .hint {
+    text-align: center;
+  }
+
+  .pickGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .modal {
+    padding: 32px 20px 24px;
+  }
+
+  .modalTitle {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+}
+/* Page intro and the picker's Drinks / Cake in a Can headings */
+.intro {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.introTitle {
+  margin: 0 0 8px;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.introText {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.pickGroupTitle {
+  margin: 8px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #d4a017;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.pickGroupTitle + .pickGrid {
+  margin-bottom: 28px;
+}

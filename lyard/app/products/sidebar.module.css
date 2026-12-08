@@ -1,0 +1,73 @@
+/* ------------------------------------------------------------------ */
+/* Filter sidebar                                                     */
+/* Reads its variables (colours, sizes, spacing) from .container in   */
+/* mainpage.module.css, which wraps this component. Nothing here is   */
+/* hard-coded.                                                        */
+/* ------------------------------------------------------------------ */
+.sidebar {
+  display: grid;
+  gap: var(--group-gap);
+}
+
+.section {
+  display: grid;
+  gap: var(--option-gap);
+  align-content: start;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-group);
+  font-weight: var(--weight-strong);
+}
+
+.optionsGroup {
+  display: grid;
+  gap: var(--option-gap);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--option-gap);
+  font-size: var(--text-option);
+  cursor: pointer;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  flex: none;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+  accent-color: var(--dark);
+  cursor: pointer;
+}
+
+.priceInputs {
+  display: flex;
+  align-items: center;
+  gap: var(--option-gap);
+}
+
+.priceInput {
+  width: 100%;
+  min-width: 0;
+  padding: var(--btn-pad-y) var(--option-gap);
+  border: var(--hairline) solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-count);
+}
+
+.priceDivider {
+  color: var(--muted);
+}
+
+/* Keyboard focus */
+.checkboxLabel input[type="checkbox"]:focus-visible,
+.priceInput:focus-visible {
+  outline: var(--focus-width) solid var(--blue);
+  outline-offset: var(--focus-offset);
+}

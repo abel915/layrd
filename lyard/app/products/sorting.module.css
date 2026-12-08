@@ -1,0 +1,52 @@
+/* ------------------------------------------------------------------ */
+/* "Showing N items" + sort dropdown                                  */
+/* Reads its variables from .container in mainpage.module.css, which  */
+/* wraps this component. Nothing here is hard-coded.                  */
+/* ------------------------------------------------------------------ */
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.headerBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  gap: var(--meta-gap);
+}
+
+.itemCount {
+  color: var(--muted);
+  font-size: var(--text-count);
+}
+
+.sortGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--option-gap);
+}
+
+.sortLabel {
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.sortSelect {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-count);
+  cursor: pointer;
+}
+
+.sortSelect:focus-visible {
+  outline: var(--focus-width) solid var(--blue);
+  outline-offset: var(--focus-offset);
+}

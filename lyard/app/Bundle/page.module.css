@@ -1,0 +1,116 @@
+/* ---------- Filled slot with per-slot options ---------- */
+.slotFilled {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.slotTop {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.slotActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.removeBtn {
+  background: transparent;
+  border: 0;
+  color: #9ca3af;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.removeBtn:hover {
+  color: #b91c1c;
+}
+
+.slotOptions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  padding-left: 114px; /* image width + gap, lines options up under the name */
+}
+
+.optionCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.optionLabel {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.slotSelect {
+  padding: 8px 10px;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 110px;
+  cursor: pointer;
+}
+
+.slotSizeBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.slotSizeBtn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #374151;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slotSizeBtn.sizeActive {
+  background: #000;
+  color: #fff;
+}
+
+.slotQty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.slotQty button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 2px;
+}
+
+.errorMessage {
+  color: #b91c1c;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+@media (max-width: 768px) {
+  .slotOptions {
+    padding-left: 0;
+  }
+}

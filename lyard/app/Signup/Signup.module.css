@@ -1,0 +1,227 @@
+/* Container & Background */
+.pageContainer {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* High quality background image representation */
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url('/home/kitchen-jars.jpg')
+      center/cover no-repeat;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #ffffff;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.cardGrid {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* Glassmorphism Card Style */
+.glassCard {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  box-sizing: border-box;
+}
+
+.formCard {
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brandCard {
+  width: 340px;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 40px;
+}
+
+/* Top Header Inside Form */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.logoText {
+  font-family: Georgia, serif;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.loginLink {
+  font-size: 13px;
+  color: #ffffff;
+  text-decoration: underline;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.loginLink:hover {
+  opacity: 1;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  color: #ffffff;
+}
+
+/* Inputs with Icons */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 14px;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.glassInput {
+  width: 100%;
+  padding: 12px 16px 12px 38px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.glassInput::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.glassInput:focus {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.errorText {
+  color: #ff6b6b;
+  font-size: 11px;
+  margin-top: 4px;
+  margin-left: 14px;
+}
+
+/* OAuth Social Buttons */
+.socialButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.socialBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.socialBtn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Primary Yellow CTA Button */
+.submitBtn {
+  width: 100%;
+  padding: 12px 20px;
+  background-color: #eab308; /* Amber/Yellow Accent */
+  color: #000000;
+  border: none;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 14px;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.submitBtn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Wholesale Notice */
+.wholesaleText {
+  font-size: 11px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.wholesaleLink {
+  color: #eab308;
+  text-decoration: underline;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Right Side Large Branding Card */
+.largeBrandLogo {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+}
+
+.taglineText {
+  color: #eab308;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .brandCard {
+    display: none;
+  }
+}

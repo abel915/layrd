@@ -1,0 +1,146 @@
+/* LÄYRD login: frosted-glass cards over the photo background (matches the Figma "Login Page") */
+.page {
+  --ink: #2b2118;
+  --ink-soft: rgba(43, 33, 24, .72);
+  --gold: #dcb92f;
+  --gold-hover: #c6a525;
+  --glass: rgba(255, 255, 255, .2);
+  --glass-edge: rgba(255, 255, 255, .5);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 56px) 16px;
+  box-sizing: border-box;
+  /* Photo from the public folder (served from the site root, so no /public in the URL).
+     The light wash keeps the dark text on the glass cards readable. */
+  background:
+    linear-gradient(rgba(255, 246, 230, .35), rgba(255, 246, 230, .35)),
+    #d9bf94 url('/loginn-bg.jpg') center / cover no-repeat;
+  color: var(--ink);
+  font-family: Montserrat, "Helvetica Neue", Arial, sans-serif;
+}
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+
+.layout { display: flex; gap: 12px; align-items: stretch; }
+.column { display: flex; flex-direction: column; gap: 6px; width: 300px; }
+
+/* frosted glass panels */
+.glass {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgba(60, 40, 20, .2), inset 0 1px 0 rgba(255, 255, 255, .4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+}
+
+/* login card */
+.loginCard { padding: 18px 18px 20px; }
+.cardTop { display: flex; justify-content: space-between; align-items: baseline; }
+.title { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: .02em; }
+.signUp { font-size: 10px; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.brandRow { display: flex; justify-content: space-between; align-items: flex-end; margin: 2px 0 12px; }
+.swirl { color: #1d1712; margin-left: 56px; }
+.social { display: flex; gap: 4px; }
+.social a { display: inline-flex; color: var(--ink); padding: 2px; border-radius: 4px; }
+.social a:hover { color: #000; }
+
+.form { display: flex; flex-direction: column; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.inputPill {
+  display: flex; align-items: center; gap: 8px;
+  height: 30px; padding: 0 12px;
+  background: rgba(255, 255, 255, .3);
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 999px;
+  transition: background .15s, border-color .15s;
+}
+.inputPill:focus-within { background: rgba(255, 255, 255, .55); border-color: var(--gold); }
+.inputPill input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  font: inherit; font-size: 11px; color: var(--ink);
+}
+.inputPill input::placeholder { color: var(--ink-soft); }
+.inputIcon { display: inline-flex; color: var(--ink); }
+.eye { display: inline-flex; background: none; border: 0; padding: 4px; color: var(--ink-soft); cursor: pointer; border-radius: 50%; }
+.eye:hover { color: var(--ink); }
+.error { color: #8e1f12; font-size: 11px; font-weight: 600; padding-left: 14px; }
+.serverError { background: rgba(255, 235, 230, .75); color: #8e1f12; border-radius: 8px; padding: 7px 10px; font-size: 12px; font-weight: 600; }
+
+.submitRow { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+.tagline p { margin: 0 0 4px; font-size: 10px; }
+.tagline small { font-size: 9px; color: var(--ink-soft); }
+.goButton {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; border: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--gold); color: #1d1712; cursor: pointer;
+  box-shadow: 0 4px 10px rgba(120, 90, 10, .3);
+  transition: background .15s, transform .15s;
+}
+.goButton:hover { background: var(--gold-hover); transform: translateX(2px); }
+.goButton:disabled { cursor: progress; transform: none; }
+.spinner { width: 12px; height: 12px; border: 2px solid rgba(29, 23, 18, .3); border-top-color: #1d1712; border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* wholesale card */
+.wholesaleCard { padding: 14px 18px 16px; display: flex; flex-direction: column; }
+.wholesaleTitle { margin: 0 0 6px; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+.wholesaleCard p { margin: 0 0 16px; padding-left: 0; font-size: 9px; line-height: 1.5; color: var(--ink-soft); }
+
+.goldPill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--gold); color: #1d1712;
+  border-radius: 999px; padding: 6px 16px;
+  font-size: 10px; font-weight: 500; text-decoration: none;
+  transition: background .15s;
+}
+.goldPill:hover { background: var(--gold-hover); }
+.wholesaleCard .goldPill { align-self: center; width: 85%; }
+
+/* brand card */
+.brandCard { width: 300px; padding: 22px 20px 20px; display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; }
+.wordmark { font-family: Montserrat, "Helvetica Neue", Arial, sans-serif; font-size: 40px; font-weight: 500; letter-spacing: .1em; line-height: 1; color: #120d09; }
+.subtitle { margin: 6px 0 0 2px; font-size: 11px; color: var(--ink); opacity: .85; }
+.brandCopy { margin: 56px 0 auto; padding-left: 0; }
+.brandCopy p { margin: 0; }
+.muted { color: var(--ink); font-size: 11px; }
+.strong { font-size: 11px; font-weight: 600; }
+.caps { font-size: 8px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.brandBottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; }
+.smallMark { font-size: 11px; font-weight: 500; letter-spacing: .08em; }
+.shopPill { flex: 1; max-width: 200px; justify-content: space-between; }
+
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.page a:focus-visible, .page button:focus-visible { outline: 2px solid #1d1712; outline-offset: 2px; }
+
+@media (max-width: 680px) {
+  .layout { flex-direction: column; width: 100%; max-width: 360px; }
+  .column, .brandCard { width: 100%; }
+  .brandCard { min-height: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goButton, .inputPill, .goldPill { transition: none; }
+  .spinner { animation-duration: 1.5s; }
+}
+/* "Forgot password?" link and the message explaining why someone was sent here */
+.forgot { align-self: flex-end; font-size: 12px; font-weight: 600; color: var(--ink); text-decoration: underline; }
+.forgot:hover { color: #000; }
+.notice { margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: rgba(255, 248, 225, .85); border: 1px solid var(--gold); color: var(--ink); font-size: 12px; font-weight: 600; line-height: 1.4; }
+
+/* "or" divider and the Google button under the login form */
+.divider { display: flex; align-items: center; gap: 8px; margin: 10px 0 8px; color: var(--ink-soft); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: rgba(43, 33, 24, .25); }
+.googleBtn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  padding: 9px 14px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px;
+  background: rgba(255, 255, 255, .85); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: background .15s;
+}
+.googleBtn:hover { background: #fff; }
+.googleBtn:disabled { opacity: .7; cursor: wait; }
+.googleBtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
