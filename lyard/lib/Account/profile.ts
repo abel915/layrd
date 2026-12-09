@@ -168,24 +168,45 @@ export interface ProfileStore {
 const keyFor = (identity: string) => `layrd:profile:${identity}`;
 
 /**
- * Saves in this browser, per account. To use your own backend, replace the two
- * functions below with fetch() calls (for example GET and PUT /api/account/profile).
- * The rest of the page does not change.
+ * Saved on the customer's account (PUT /api/account/profile -> Firestore "users"),
+ * so it follows them to any device. Settings an older version kept only in this
+ * browser are picked up once and moved to the account on the next save.
  */
 export const profileStore: ProfileStore = {
   async load(identity) {
+    const res = await fetch("/api/account/profile", { credentials: "include", cache: "no-store" });
+    if (!res.ok) throw new Error("We couldn't load your account settings. Please refresh the page.");
+    const { profile } = (await res.json()) as { profile: CustomerProfile };
+    let local: Partial<CustomerProfile> | null = null;
     try {
       const raw = window.localStorage.getItem(keyFor(identity));
-      return raw ? (JSON.parse(raw) as Partial<CustomerProfile>) : null;
+      local = raw ? (JSON.parse(raw) as Partial<CustomerProfile>) : null;
     } catch {
-      return null;
+      /* storage blocked */
     }
+    if (!local) return profile;
+    // Fill only what the account doesn't have yet from the old browser copy.
+    const hasAddress = Object.values(profile.address ?? {}).some((v) => String(v).trim());
+    return {
+      ...profile,
+      phone: profile.phone || local.phone || "",
+      address: hasAddress ? profile.address : { ...profile.address, ...local.address },
+      paymentMethods: profile.paymentMethods?.length ? profile.paymentMethods : (local.paymentMethods ?? []),
+    };
   },
   async save(identity, profile) {
+    const res = await fetch("/api/account/profile", {
+      method: "PUT",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(profile),
+    });
+    const data = (await res.json().catch(() => ({}))) as { error?: string };
+    if (!res.ok) throw new Error(data.error ?? "We couldn't save your changes. Please try again.");
     try {
-      window.localStorage.setItem(keyFor(identity), JSON.stringify(profile));
+      window.localStorage.removeItem(keyFor(identity)); // the account copy is the one that counts now
     } catch {
-      throw new Error("We couldn't save your changes in this browser.");
+      /* storage blocked */
     }
   },
 };

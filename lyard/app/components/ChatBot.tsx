@@ -8,10 +8,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { QUICK_QUESTIONS } from "@/lib/chat/faq";
 
-type Message = { from: "bot" | "you"; text: string; link?: { href: string; label: string } };
+type Message = { from: "bot" | "you"; text: string; link?: { href: string; label: string }; suggestions?: string[] };
 
 const GOLD = "#c9a227";
-const HELLO: Message = { from: "bot", text: "Hi! I'm the LÄYRD assistant. Ask about pickup, delivery, your order, allergens or any product." };
+const HELLO: Message = { from: "bot", text: "Hi! I'm the LÄYRD assistant. Ask me about our menu and prices, allergens, ordering, pickup and delivery, events or wholesale." };
 
 export default function ChatBot() {
   const pathname = usePathname() ?? "";
@@ -32,6 +32,9 @@ export default function ChatBot() {
 
   if (pathname.startsWith("/admin") || pathname.startsWith("/wholesale") || pathname.startsWith("/live")) return null;
 
+  const last = messages[messages.length - 1];
+  const chips = last.from === "bot" ? (messages.length === 1 ? QUICK_QUESTIONS : (last.suggestions ?? [])) : [];
+
   async function ask(question: string) {
     const q = question.trim();
     if (!q || busy) return;
@@ -41,7 +44,15 @@ export default function ChatBot() {
     try {
       const res = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q }) });
       const data = await res.json();
-      setMessages((m) => [...m, { from: "bot", text: String(data.reply ?? "Sorry, something went wrong."), link: data.link }]);
+      setMessages((m) => [
+        ...m,
+        {
+          from: "bot",
+          text: String(data.reply ?? "Sorry, something went wrong."),
+          link: data.link,
+          suggestions: Array.isArray(data.suggestions) ? data.suggestions.slice(0, 4) : [],
+        },
+      ]);
     } catch {
       setMessages((m) => [...m, { from: "bot", text: "I couldn't reach the server. Please try again.", link: { href: "/contact", label: "Contact us" } }]);
     } finally {
@@ -55,7 +66,7 @@ export default function ChatBot() {
   };
 
   return (
-    <div style={{ position: "fixed", right: 16, bottom: 16, zIndex: 60, fontFamily: "var(--font-montserrat), Montserrat, system-ui, sans-serif" }}>
+    <div data-floating style={{ position: "fixed", right: 16, bottom: 16, zIndex: 60, fontFamily: "var(--font-montserrat), Montserrat, system-ui, sans-serif" }}>
       {open && (
         <section
           role="dialog"
@@ -64,8 +75,8 @@ export default function ChatBot() {
             width: "min(360px, calc(100vw - 32px))",
             height: "min(480px, calc(100vh - 110px))",
             marginBottom: 12,
-            background: "#fff",
-            color: "#18181b",
+            background: "var(--c-paper)",
+            color: "var(--c-ink-2)",
             border: `1px solid ${GOLD}`,
             borderRadius: 14,
             boxShadow: "0 12px 32px rgba(0,0,0,.18)",
@@ -83,15 +94,15 @@ export default function ChatBot() {
             </button>
           </header>
 
-          <div ref={listRef} aria-live="polite" style={{ flex: 1, overflowY: "auto", padding: 12, display: "flex", flexDirection: "column", gap: 8, background: "#faf8f4" }}>
+          <div ref={listRef} aria-live="polite" style={{ flex: 1, overflowY: "auto", padding: 12, display: "flex", flexDirection: "column", gap: 8, background: "var(--c-cream)" }}>
             {messages.map((m, i) => (
               <div
                 key={i}
                 style={{
                   alignSelf: m.from === "you" ? "flex-end" : "flex-start",
                   maxWidth: "85%",
-                  background: m.from === "you" ? "#111" : "#fff",
-                  color: m.from === "you" ? "#fff" : "#18181b",
+                  background: m.from === "you" ? "#111" : "var(--c-paper)",
+                  color: m.from === "you" ? "#fff" : "var(--c-ink-2)",
                   border: m.from === "you" ? "none" : "1px solid #e7e1d4",
                   borderRadius: 12,
                   padding: "8px 12px",
@@ -109,12 +120,13 @@ export default function ChatBot() {
                 )}
               </div>
             ))}
-            {busy && <div style={{ alignSelf: "flex-start", fontSize: 13, color: "#71717a" }}>Typing…</div>}
-            {messages.length === 1 && (
+            {busy && <div style={{ alignSelf: "flex-start", fontSize: 13, color: "var(--c-muted)" }}>Typing…</div>}
+            {/* Suggested questions under the latest answer */}
+            {!busy && chips.length > 0 && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                {QUICK_QUESTIONS.map((q) => (
+                {chips.map((q) => (
                   <button key={q} type="button" onClick={() => ask(q)}
-                    style={{ border: `1px solid ${GOLD}`, background: "#fff", borderRadius: 999, padding: "4px 10px", fontSize: 12, cursor: "pointer" }}>
+                    style={{ border: `1px solid ${GOLD}`, background: "var(--c-paper)", color: "var(--c-ink-2)", borderRadius: 999, padding: "4px 10px", fontSize: 12, cursor: "pointer" }}>
                     {q}
                   </button>
                 ))}
@@ -122,7 +134,7 @@ export default function ChatBot() {
             )}
           </div>
 
-          <form onSubmit={submit} style={{ display: "flex", gap: 8, padding: 10, borderTop: "1px solid #e7e1d4" }}>
+          <form onSubmit={submit} style={{ display: "flex", gap: 8, padding: 10, borderTop: "1px solid var(--c-line)" }}>
             <input
               ref={inputRef}
               value={input}
@@ -130,7 +142,7 @@ export default function ChatBot() {
               placeholder="Type your message"
               aria-label="Your message"
               maxLength={500}
-              style={{ flex: 1, border: "1px solid #d4cfc2", borderRadius: 8, padding: "8px 10px", fontSize: 14 }}
+              style={{ flex: 1, border: "1px solid var(--c-line)", borderRadius: 8, padding: "8px 10px", fontSize: 14, background: "var(--c-paper)", color: "var(--c-ink-2)" }}
             />
             <button type="submit" disabled={busy || !input.trim()} aria-label="Send"
               style={{ background: GOLD, color: "#111", border: 0, borderRadius: 8, padding: "0 14px", fontWeight: 700, cursor: "pointer", opacity: busy || !input.trim() ? 0.5 : 1 }}>

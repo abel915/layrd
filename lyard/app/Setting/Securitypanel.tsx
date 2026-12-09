@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { useAuth } from "@/app/context/AuthContext";
+import { changePassword as changeAccountPassword } from "@/lib/Auth/firebaseAuth";
 import type { CustomerProfile } from "@/lib/Account/profile";
 import { Field } from "./Field";
 import styles from "./Account.module.css";
@@ -12,9 +13,12 @@ export default function SecurityPanel({ profile }: { profile: CustomerProfile })
   const uid = useId();
   const id = (field: string) => `${uid}-${field}`;
 
-  // Your AuthContext can provide changePassword(current, next). Until it does, the form is disabled.
-  const auth = useAuth() as unknown as { changePassword?: ChangePassword };
-  const changePassword = auth.changePassword;
+  // Uses the account's own sign-in email; Google-only accounts have no password to change.
+  const { user } = useAuth();
+  const email = user?.email ?? profile.email;
+  const changePassword: ChangePassword | undefined = email
+    ? (current, next) => changeAccountPassword(email, current, next)
+    : undefined;
 
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");

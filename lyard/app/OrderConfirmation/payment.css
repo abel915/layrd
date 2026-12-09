@@ -4,8 +4,8 @@
 
 .confirmation-page {
   min-height: 100vh;
-  background: #fff;
-  color: #171717;
+  background: var(--c-paper);
+  color: var(--c-ink-2);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .confirmation-message {
-  color: #777;
+  color: var(--c-faint);
   font-size: 10px;
   line-height: 1.5;
   margin: 4px 0 22px;
@@ -63,7 +63,7 @@
 
 .order-information span {
   font-size: 8px;
-  color: #555;
+  color: var(--c-muted);
   letter-spacing: 0.2px;
 }
 
@@ -104,7 +104,7 @@
   width: 34px;
   height: 34px;
   border-radius: 4px;
-  background: #eee;
+  background: var(--c-soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -123,7 +123,7 @@
 
 .confirmation-item-info small {
   font-size: 7px;
-  color: #777;
+  color: var(--c-faint);
 }
 
 .confirmation-item > strong {
@@ -140,7 +140,7 @@
 }
 
 .confirmation-total {
-  border-top: 1px solid #999;
+  border-top: 1px solid var(--c-faint);
   margin-top: 8px;
   padding-top: 8px;
   display: flex;
@@ -170,9 +170,9 @@
 
 .return-shop-button {
   height: 27px;
-  border: 1px solid #ccc;
-  background: #f8f8f8;
-  color: #555;
+  border: 1px solid var(--c-line);
+  background: var(--c-soft);
+  color: var(--c-muted);
   font-size: 8px;
   letter-spacing: 1px;
   cursor: pointer;
@@ -183,7 +183,7 @@
 }
 
 .return-shop-button:hover {
-  background: #eee;
+  background: var(--c-soft);
 }
 
 /* Confirmation footer */
@@ -206,8 +206,8 @@
 }
 
 .footer-payment-icons span {
-  background: white;
-  color: #111;
+  background: var(--c-paper);
+  color: var(--c-ink-2);
   padding: 3px 5px;
   border-radius: 3px;
   font-size: 7px;

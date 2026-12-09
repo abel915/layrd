@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ui } from '../adminStyles';
-import { money, send, shortDate, useApi } from '../adminApi';
+import { money, send, shortDate, useApi, useAdminSearch } from '../adminApi';
 import { ORDER_STATUSES, statusLabel } from '@/lib/Order/statuses';
 
 // Orders hub (FR-15): shop orders, event and bundle preorders, and refund requests.
@@ -38,6 +38,7 @@ export default function AdminOrdersPage() {
     const { data, error, loading, reload } = useApi<Data>("/api/admin/orders");
     const [tab, setTab] = useState<Tab>("Shop orders");
     const [query, setQuery] = useState("");
+    useAdminSearch(setQuery);
     const [openOnly, setOpenOnly] = useState(false);
     const [message, setMessage] = useState("");
     const [busy, setBusy] = useState<string | null>(null);

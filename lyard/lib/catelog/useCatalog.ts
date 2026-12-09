@@ -7,6 +7,7 @@
 // list stays.
 import { useEffect, useState } from "react";
 import { getPriceRangeId, products as builtIn, type CatalogProduct, type Section } from "./data";
+import { getSizes } from "./dataSize";
 
 type Remote = Partial<CatalogProduct> & { productID: number; hidden?: boolean };
 
@@ -29,6 +30,9 @@ export function mergeCatalog(remote: Remote[]): CatalogProduct[] {
         ...base,
         ...Object.fromEntries(Object.entries(r).filter(([, v]) => v !== undefined && v !== null && v !== "")),
       } as CatalogProduct;
+      // Sizes come from the code (dataSize.ts / data.ts), like size prices, so older
+      // database records with retired labels ("4 cans", "Single") don't show up.
+      merged.sizes = (getSizes(merged.productID)?.map((s) => s.label) ?? base?.sizes ?? merged.sizes) as CatalogProduct["sizes"];
       return { ...merged, priceRange: getPriceRangeId(merged.price) };
     })
     .sort((a, b) => a.productID - b.productID);

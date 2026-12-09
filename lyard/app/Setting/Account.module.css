@@ -1,16 +1,16 @@
 .page {
   --gold: #e6c200;
   --amber: #d9a21b;
-  --field: #efefef;
-  --line: #dcdcdc;
-  --muted: #777;
+  --field: var(--c-soft);
+  --line: var(--c-line);
+  --muted: var(--c-faint);
   --blue: #1e88e5;
   --danger: #a32020;
   --success: #1b6e3a;
 
   font-family: var(--font-montserrat), Montserrat, system-ui, sans-serif;
-  color: #111;
-  background: #fff;
+  color: var(--c-ink-2);
+  background: var(--c-paper);
   max-width: 76rem;
   margin: 0 auto;
   padding: 2rem clamp(1rem, 5vw, 4rem) 4rem;
@@ -75,7 +75,7 @@
   padding: 0.75rem;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--c-paper);
 }
 
 .tab {
@@ -83,7 +83,7 @@
   border: 0;
   border-radius: 999px;
   background: none;
-  color: #111;
+  color: var(--c-ink-2);
   font: inherit;
   font-size: 0.75rem;
   font-weight: 700;
@@ -112,7 +112,7 @@
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--c-paper);
 }
 
 .panelHead {
@@ -183,7 +183,7 @@
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--field);
-  color: #111;
+  color: var(--c-ink-2);
   font: inherit;
   font-size: 0.8rem;
 }
@@ -232,15 +232,15 @@
 .notice {
   margin: 0;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--rule, #e6d9a6);
-  background: #fdfbf4;
+  border: 1px solid var(--rule, var(--c-gold-line));
+  background: var(--c-cream);
   font-size: 0.75rem;
   line-height: 1.5;
 }
 
 .empty {
   margin: 0;
-  color: #555;
+  color: var(--c-muted);
   font-size: 0.8rem;
 }
 
@@ -294,7 +294,7 @@
   width: calc(1.3rem - 4px);
   height: calc(1.3rem - 4px);
   border-radius: 50%;
-  background: #fff;
+  background: var(--c-paper);
   transition: transform 0.15s ease;
 }
 
@@ -342,7 +342,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #777;
+  color: var(--c-faint);
   font: inherit;
   font-size: 0.7rem;
   text-decoration: underline;
@@ -401,7 +401,7 @@
   padding: 1.75rem;
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold);
-  background: #fff;
+  background: var(--c-paper);
 }
 
 .guestTitle {
@@ -413,7 +413,7 @@
 
 .guestText {
   margin: 0;
-  color: #555;
+  color: var(--c-muted);
   font-size: 0.85rem;
   line-height: 1.6;
 }
@@ -444,12 +444,12 @@
 }
 
 .guestSecondary {
-  border: 1px solid #000;
-  color: #000;
+  border: 1px solid var(--c-ink);
+  color: var(--c-ink);
 }
 
 .guestSecondary:hover {
-  background: #f5f5f5;
+  background: var(--c-soft);
 }
 
 .guestGoogle {
@@ -461,8 +461,8 @@
   padding: 0.65rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fff;
-  color: #111;
+  background: var(--c-paper);
+  color: var(--c-ink-2);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
@@ -470,7 +470,7 @@
 }
 
 .guestGoogle:hover {
-  background: #f7f7f7;
+  background: var(--c-soft);
 }
 
 .guestGoogle:disabled {

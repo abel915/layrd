@@ -1,15 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { ui, showPlaceholder } from '../adminStyles';
+import { ui, showPlaceholder, PHOTO_PLACEHOLDER } from '../adminStyles';
+import { send, useApi } from '../adminApi';
 
+// Drops are saved in Firestore "releases" through /api/admin/releases.
 type Release = {
-    id: number;
+    id: string;
     name: string;
     imageUrl: string;
-    badge: string;
-    released: boolean;
     date: string; // "YYYY-MM-DD"
     sizes: { size: string; units: number }[];
     note?: string;
@@ -20,13 +20,12 @@ type Release = {
 const DISTRIBUTION_OPTIONS = ["Online Store", "Wholesale", "Store Branch"];
 const MARKETING_OPTIONS = ["Newsletter", "Text SMS", "Instagram"];
 
-const initialReleases: Release[] = [
+// Shown until the first real drop is saved, so the page isn't empty.
+const EXAMPLE_RELEASES: Release[] = [
     {
-        id: 1,
+        id: "example-1",
         name: "Fruit Salad",
         imageUrl: "/images/fruit salad.jpg",
-        badge: "RELEASED",
-        released: true,
         date: "2026-07-09",
         sizes: [
             { size: "50ml", units: 500 },
@@ -37,11 +36,9 @@ const initialReleases: Release[] = [
         marketing: [],
     },
     {
-        id: 2,
+        id: "example-2",
         name: "Pistachio Tiramisu",
         imageUrl: "/images/pistachio tiramisu.jpg",
-        badge: "15 DAYS TO GO",
-        released: false,
         date: "2026-08-01",
         sizes: [
             { size: "50ml", units: 500 },
@@ -52,11 +49,9 @@ const initialReleases: Release[] = [
         marketing: ["Newsletter", "Text SMS", "Instagram"],
     },
     {
-        id: 3,
+        id: "example-3",
         name: "Triple Espresso",
         imageUrl: "/images/triple espresso.jpg",
-        badge: "31 DAYS TO GO",
-        released: false,
         date: "2026-08-19",
         sizes: [],
         note: "Made on demand, based off customer preference",
@@ -64,11 +59,9 @@ const initialReleases: Release[] = [
         marketing: ["Newsletter", "Text SMS", "Instagram"],
     },
     {
-        id: 4,
+        id: "example-4",
         name: "Ube Coconut",
         imageUrl: "/images/ube coconut.jpg",
-        badge: "15 DAYS TO GO",
-        released: false,
         date: "2026-09-01",
         sizes: [
             { size: "50ml", units: 500 },
@@ -84,6 +77,27 @@ const initialReleases: Release[] = [
 function toDate(iso: string) {
     const [year, month, day] = iso.split("-").map(Number);
     return new Date(year, month - 1, day);
+}
+
+// Days until the drop, as the badge shows it.
+function status(iso: string) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const days = Math.round((toDate(iso).getTime() - today.getTime()) / 86_400_000);
+    if (days <= 0) return { released: true, badge: "RELEASED" };
+    return { released: false, badge: days === 1 ? "TOMORROW" : `${days} DAYS TO GO` };
+}
+
+// The two months the calendars show: from the next upcoming drop, or this month.
+function calendarMonths(releases: Release[]) {
+    const next = releases
+        .filter((r) => !status(r.date).released)
+        .map((r) => toDate(r.date))
+        .sort((a, b) => a.getTime() - b.getTime())[0];
+    const start = next ?? new Date();
+    const first = { year: start.getFullYear(), month: start.getMonth() };
+    const second = first.month === 11 ? { year: first.year + 1, month: 0 } : { year: first.year, month: first.month + 1 };
+    return [first, second];
 }
 
 // Add the value if it's missing, remove it if it's there
@@ -143,23 +157,57 @@ function MonthCalendar({ year, month, highlightedDays }: MonthCalendarProps) {
 /* ---------- The page ---------- */
 
 export default function ReleaseManagementPage() {
-    const [releases, setReleases] = useState<Release[]>(initialReleases);
+    const { data, error, loading, reload } = useApi<{ releases: Release[] }>("/api/admin/releases");
+    const saved = data?.releases ?? [];
+    const showingExamples = !loading && !error && saved.length === 0;
+    // Checkbox changes show straight away; saved drops are also sent to the server.
+    const [edits, setEdits] = useState<Record<string, Partial<Release>>>({});
+    const releases = (showingExamples ? EXAMPLE_RELEASES : saved).map((r) => ({ ...r, ...edits[r.id] }));
+    const [showNewDrop, setShowNewDrop] = useState(false);
+    const [draft, setDraft] = useState({ name: "", date: "", note: "" });
+    const [busy, setBusy] = useState(false);
+    const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
-    function toggleDistribution(id: number, option: string) {
-        setReleases((prev) =>
-            prev.map((r) =>
-                r.id === id ? { ...r, distribution: toggleIn(r.distribution, option) } : r
-            )
+    // "+ NEW DROP": save it, then reload the list.
+    async function addDrop(e: FormEvent) {
+        e.preventDefault();
+        setBusy(true);
+        setMessage(null);
+        try {
+            await send("/api/admin/releases", "POST", { name: draft.name, date: draft.date, note: draft.note });
+            setMessage({ ok: true, text: `${draft.name.trim()} added.` });
+            setDraft({ name: "", date: "", note: "" });
+            setShowNewDrop(false);
+            reload();
+        } catch (err) {
+            setMessage({ ok: false, text: (err as Error).message });
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    async function removeDrop(release: Release) {
+        if (!window.confirm(`Remove the ${release.name} drop?`)) return;
+        setMessage(null);
+        try {
+            await send(`/api/admin/releases?id=${encodeURIComponent(release.id)}`, "DELETE");
+            setMessage({ ok: true, text: `${release.name} removed.` });
+            reload();
+        } catch (err) {
+            setMessage({ ok: false, text: (err as Error).message });
+        }
+    }
+
+    function toggle(release: Release, field: "distribution" | "marketing", option: string) {
+        const next = toggleIn(release[field], option);
+        setEdits((prev) => ({ ...prev, [release.id]: { ...prev[release.id], [field]: next } }));
+        if (release.id.startsWith("example-")) return;
+        send("/api/admin/releases", "PATCH", { id: release.id, [field]: next }).catch((err: Error) =>
+            setMessage({ ok: false, text: err.message })
         );
     }
 
-    function toggleMarketing(id: number, option: string) {
-        setReleases((prev) =>
-            prev.map((r) =>
-                r.id === id ? { ...r, marketing: toggleIn(r.marketing, option) } : r
-            )
-        );
-    }
+    const [firstMonth, secondMonth] = calendarMonths(releases);
 
     return (
         <div className={ui.page}>
@@ -171,17 +219,50 @@ export default function ReleaseManagementPage() {
                     </p>
                     <h1 className={ui.h1}>Upcoming Releases</h1>
                 </div>
-                <button type="button" className={ui.btn}>+ NEW DROP</button>
+                <button type="button" className={ui.btn} onClick={() => setShowNewDrop((open) => !open)} aria-expanded={showNewDrop}>
+                    {showNewDrop ? "CANCEL" : "+ NEW DROP"}
+                </button>
             </div>
+
+            {showNewDrop && (
+                <form onSubmit={addDrop} className={`${ui.card} mb-5 grid gap-3 sm:grid-cols-[1fr_180px_1fr_auto] sm:items-end`}>
+                    <label className="block">
+                        <span className={ui.label}>Flavour name</span>
+                        <input className={ui.input} required value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} placeholder="e.g. Mango Sticky Rice" />
+                    </label>
+                    <label className="block">
+                        <span className={ui.label}>Drop date</span>
+                        <input className={ui.input} type="date" required value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} />
+                    </label>
+                    <label className="block">
+                        <span className={ui.label}>Note (optional)</span>
+                        <input className={ui.input} value={draft.note} onChange={(e) => setDraft({ ...draft, note: e.target.value })} placeholder="e.g. Made on demand" />
+                    </label>
+                    <button type="submit" className={ui.btn} disabled={busy}>{busy ? "SAVING…" : "ADD DROP"}</button>
+                </form>
+            )}
+
+            {message && <p role="status" className={`text-sm ${message.ok ? "text-[var(--a-gold)]" : "text-[var(--a-danger)]"}`}>{message.text}</p>}
+            {loading && <p role="status" className="text-sm text-[var(--a-muted)]">Loading drops…</p>}
+            {error && (
+                <p role="alert" className="text-sm text-[var(--a-danger)]">
+                    {error} <button type="button" className={ui.btnSmall} onClick={reload}>Try again</button>
+                </p>
+            )}
+            {showingExamples && (
+                <p className="text-sm text-[var(--a-muted)]">These are example drops. Add your first one with + NEW DROP and your own drops will show here instead.</p>
+            )}
 
             <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
                 {/* Release list */}
                 <div className="min-w-0 space-y-4">
-                    {releases.map((release) => (
+                    {releases.map((release) => {
+                        const { released, badge } = status(release.date);
+                        return (
                         <article key={release.id} className={`${ui.card} grid gap-4 sm:grid-cols-[120px_minmax(0,1fr)]`}>
                             <div className="relative">
-                                <img src={release.imageUrl} alt={release.name} className="aspect-square w-full rounded-lg object-cover" onError={showPlaceholder} />
-                                <p className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold ${release.released ? "bg-emerald-600 text-white" : "bg-[var(--a-gold)] text-black"}`}>{release.badge}</p>
+                                <img src={release.imageUrl || PHOTO_PLACEHOLDER} alt={release.name} className="aspect-square w-full rounded-lg object-cover" onError={showPlaceholder} />
+                                <p className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold ${released ? "bg-emerald-600 text-white" : "bg-[var(--a-gold)] text-black"}`}>{badge}</p>
                             </div>
 
                             <div className="min-w-0 space-y-3">
@@ -206,10 +287,13 @@ export default function ReleaseManagementPage() {
                                     })}
                                 </p>
                                 <p className="text-base text-[var(--a-text)]">12:00 AM</p>
+                                {!release.id.startsWith("example-") && (
+                                    <button type="button" className={`${ui.btnDanger} mt-1`} onClick={() => removeDrop(release)}>Remove</button>
+                                )}
                             </div>
                             </div>
 
-                            {!release.released && (
+                            {!released && (
                                 <div className="grid gap-3 border-t border-[var(--a-border)] pt-3 sm:grid-cols-2">
                                     <div>
                                         <p className={`${ui.label} mb-1`}>Distribution</p>
@@ -219,7 +303,7 @@ export default function ReleaseManagementPage() {
                                                     type="checkbox"
                                                     className={ui.checkbox}
                                                     checked={release.distribution.includes(option)}
-                                                    onChange={() => toggleDistribution(release.id, option)}
+                                                    onChange={() => toggle(release, "distribution", option)}
                                                 />
                                                 <span>{option}</span>
                                             </label>
@@ -234,7 +318,7 @@ export default function ReleaseManagementPage() {
                                                     type="checkbox"
                                                     className={ui.checkbox}
                                                     checked={release.marketing.includes(option)}
-                                                    onChange={() => toggleMarketing(release.id, option)}
+                                                    onChange={() => toggle(release, "marketing", option)}
                                                 />
                                                 <span>{option}</span>
                                             </label>
@@ -244,13 +328,15 @@ export default function ReleaseManagementPage() {
                             )}
                             </div>
                         </article>
-                    ))}
+                        );
+                    })}
                 </div>
 
                 {/* Calendars */}
                 <div className="space-y-4 xl:sticky xl:top-5 xl:self-start">
-                    <MonthCalendar year={2026} month={6} highlightedDays={releaseDaysIn(releases, 2026, 6)} />
-                    <MonthCalendar year={2026} month={7} highlightedDays={releaseDaysIn(releases, 2026, 7)} />
+                    {[firstMonth, secondMonth].map(({ year, month }) => (
+                        <MonthCalendar key={`${year}-${month}`} year={year} month={month} highlightedDays={releaseDaysIn(releases, year, month)} />
+                    ))}
                 </div>
             </div>
         </div>

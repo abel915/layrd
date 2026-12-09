@@ -8,8 +8,17 @@
  * - if nothing matches, it retries allowing small typos ("espresso" finds "expresso")
  */
 
+export type SearchKind = "product" | "page" | "faq";
+
 export interface SearchItem {
   id: string;
+  /** Products open their popup, pages navigate, FAQ answers show inline */
+  kind?: SearchKind;
+  productID?: number;
+  /** FAQ answer shown under the question */
+  answer?: string;
+  /** Extra words that should find this item (flavours, allergens, synonyms) */
+  keywords?: string[];
   name: string;
   description: string;
   /** Shown under the name, e.g. "Drinks" */
@@ -56,16 +65,18 @@ function scoreTerm(term: string, item: SearchItem, fuzzy: boolean): number {
   const category = normalize(item.category);
   const tag = normalize(item.tag ?? "");
   const description = normalize(item.description);
+  const keywords = normalize((item.keywords ?? []).join(" "));
 
   if (name.startsWith(term)) return 100;
   if (words.some((w) => w.startsWith(term))) return 80;
   if (name.includes(term)) return 60;
   if (tag.includes(term) || category.includes(term)) return 40;
+  if (` ${keywords}`.includes(` ${term}`)) return 30;
   if (description.includes(term)) return 20;
 
   if (fuzzy && term.length >= 4) {
     const tolerance = term.length >= 7 ? 2 : 1;
-    const pool = [...words, ...category.split(" "), ...tag.split(" ")].filter(Boolean);
+    const pool = [...words, ...category.split(" "), ...tag.split(" "), ...keywords.split(" ")].filter(Boolean);
     if (pool.some((w) => editDistance(term, w, tolerance) <= tolerance)) return 10;
   }
   return 0;

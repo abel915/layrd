@@ -9,19 +9,19 @@
   /* colours */
   --amber: #d9a21b;
   --gold: #e6c200;
-  --rule: #e6d9a6;
-  --ink: #111;
+  --rule: var(--c-gold-line);
+  --ink: var(--c-ink-2);
   --dark: #000;
   --dark-hover: #222;
   --on-dark: #fff;
   --on-gold: #111;
-  --muted: #777;
-  --subtle: #555;
-  --faint: #999;
-  --line: #e3e3e3;
-  --control-line: #ddd;
-  --surface: #fff;
-  --image-bg: #f1f3f5;
+  --muted: var(--c-faint);
+  --subtle: var(--c-muted);
+  --faint: var(--c-faint);
+  --line: var(--c-line);
+  --control-line: var(--c-line);
+  --surface: var(--c-paper);
+  --image-bg: var(--c-soft);
   --blue: #1e88e5;
   --overlay: rgb(0 0 0 / 0.55);
   --shadow-card: 0 0.25rem 1rem rgb(0 0 0 / 0.08);

@@ -1,14 +1,14 @@
 .page {
   --gold: #e6c200;
   --amber: #d9a21b;
-  --rule: #e6d9a6;
-  --line: #e3e3e3;
-  --muted: #777;
+  --rule: var(--c-gold-line);
+  --line: var(--c-line);
+  --muted: var(--c-faint);
   --blue: #1e88e5;
 
   font-family: var(--font-montserrat), Montserrat, system-ui, sans-serif;
-  color: #111;
-  background: #fff;
+  color: var(--c-ink-2);
+  background: var(--c-paper);
   max-width: 76rem;
   margin: 0 auto;
   padding: 2rem clamp(1rem, 5vw, 4rem) 4rem;
@@ -89,7 +89,7 @@
   overflow: hidden;
   border: 2px solid var(--amber);
   border-radius: 12px;
-  background: #f1f3f5;
+  background: var(--c-soft);
 }
 
 .thumb img {
@@ -121,7 +121,7 @@
 
 .qtyText {
   font-size: 0.8rem;
-  color: #555;
+  color: var(--c-muted);
 }
 
 .stepper {
@@ -129,8 +129,8 @@
   align-items: center;
   justify-content: space-between;
   width: 6.25rem;
-  border: 1px solid #ddd;
-  background: #fff;
+  border: 1px solid var(--c-line);
+  background: var(--c-paper);
 }
 
 .stepper button {
@@ -159,7 +159,7 @@
   padding: 0.25rem;
   border: 0;
   background: none;
-  color: #444;
+  color: var(--c-ink-3);
   cursor: pointer;
 }
 
@@ -198,7 +198,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #999;
+  color: var(--c-faint);
   font: inherit;
   font-size: 0.68rem;
   letter-spacing: 0;
@@ -213,13 +213,13 @@
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   font-size: 0.9rem;
-  color: #555;
+  color: var(--c-muted);
 }
 
 .continue {
   display: inline-block;
   margin-top: 1.25rem;
-  color: #111;
+  color: var(--c-ink-2);
   font-size: 1.15rem;
   letter-spacing: 0.06em;
   text-decoration: underline;

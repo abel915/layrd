@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { sizeText } from "@/lib/catelog/dataSize";
 import Link from "next/link";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -86,7 +87,7 @@ export default function CartPage() {
                     <ul className={styles.table}>
                       {bag.map((line) => {
                         const key = line.id.replace(/^bag:/, "");
-                        const meta = [line.group, line.size, line.flavor].filter(Boolean).join(" · ");
+                        const meta = [line.group, sizeText(line.size), line.flavor].filter(Boolean).join(" · ");
                         const total = line.unitPrice * line.quantity;
                         const original = (line.originalUnitPrice ?? line.unitPrice) * line.quantity;
 
@@ -167,7 +168,7 @@ export default function CartPage() {
 
                     <ul className={styles.table}>
                       {event.lines.map((line) => {
-                        const meta = [line.group, line.size, line.flavor].filter(Boolean).join(" · ");
+                        const meta = [line.group, sizeText(line.size), line.flavor].filter(Boolean).join(" · ");
                         return (
                           <li key={line.id} className={styles.row}>
                             <div className={styles.product}>

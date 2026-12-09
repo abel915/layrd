@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ui } from '../adminStyles';
-import { money, send, shortDate, useApi } from '../adminApi';
+import { money, send, shortDate, useApi, useAdminSearch } from '../adminApi';
 import { useAuth } from '@/app/context/AuthContext';
 
 // Customers (Figma "Customers"): retail and wholesale accounts, wholesale
@@ -34,6 +34,7 @@ export default function CustomersPage() {
     const { user } = useAuth();
     const { data, error, loading, reload } = useApi<{ users: Account[]; newsletterSubscribers: number }>("/api/admin/users");
     const [query, setQuery] = useState("");
+    useAdminSearch(setQuery);
     const [type, setType] = useState("all");
     const [message, setMessage] = useState("");
     const [now] = useState(() => Date.now());

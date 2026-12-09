@@ -125,14 +125,15 @@ export default function ProfilePanel({
       </Field>
 
       <div className={styles.row}>
-        <Field label="Personal e-mail" htmlFor={id("email")} error={errors.email}>
+        {/* The sign-in email can't be changed here (it's the account's login). */}
+        <Field label="Personal e-mail (your login)" htmlFor={id("email")} error={errors.email}>
           <input
             id={id("email")}
             type="email"
             autoComplete="email"
-            placeholder="name@example.com"
             value={draft.email}
-            onChange={(e) => update({ email: e.target.value })}
+            readOnly
+            title="This is the email you log in with"
             {...invalid("email")}
           />
         </Field>

@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 import { adminDb, COLLECTIONS } from "@/lib/firebase/admin";
 import { getSessionUser, type SessionUser } from "@/lib/server/session";
 import { calculateTotals, type Totals } from "@/lib/check-out/CheckoutPricing";
-import { getSizes } from "@/lib/catelog/dataSize";
+import { findSize } from "@/lib/catelog/dataSize";
 import type { OrderLine, PlacedOrder } from "@/lib/check-out/checkoutStore";
 import { takeStock } from "@/lib/server/stock";
 import { lookupPromo, countCouponUse } from "@/lib/server/coupons";
@@ -67,8 +67,9 @@ export async function repriceLines<T extends PricedLine>(input: T[], maxQuantity
     if (base === undefined) throw new OrderError(`"${line.name}" is no longer available.`);
     const quantity = Math.floor(Number(line.quantity));
     if (!(quantity >= 1 && quantity <= maxQuantity)) throw new OrderError(`Check the quantity of "${line.name}".`);
-    const sized = line.size ? getSizes(id)?.find((s) => s.label === line.size)?.price : undefined;
-    return { ...line, quantity, unitPrice: sized ?? base };
+    const size = line.size ? findSize(id, line.size) : undefined;
+    // Lines saved under an old size label ("4-Pack") are stored under the current one ("Medium").
+    return { ...line, ...(size ? { size: size.label } : {}), quantity, unitPrice: size?.price ?? base };
   });
 }
 

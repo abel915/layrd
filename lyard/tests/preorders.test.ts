@@ -23,7 +23,7 @@ const customer = { name: "Cara Customer", email: "cara@layrd.test", phone: "4035
 
 // 4-can Oreo ($30) + 2 Mango Lemonade ($6) = $42
 const bundleLines = [
-  { id: "0-3-4 cans", productId: 3, name: "Oreo Cheesecake", size: "4 cans", flavor: "", quantity: 1, unitPrice: 30, image: "" },
+  { id: "0-3-Medium", productId: 3, name: "Oreo Cheesecake", size: "Medium", flavor: "", quantity: 1, unitPrice: 30, image: "" },
   { id: "1-15-150ml", productId: 15, name: "Mango Lemonade", size: "150ml", flavor: "", quantity: 2, unitPrice: 6, image: "" },
 ];
 const bundleBody = (over: Record<string, unknown> = {}) => ({

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { searchItems, type SearchItem } from "@/lib/Search/search";
 import { getSearchItems } from "@/lib/Search/Searchindex";
 import { ROUTES } from "@/lib/Routes/Routes";
-import styles from "./Searchbar.module.css";
+import styles from "./searchbar.module.css";
 
 const MAX_SUGGESTIONS = 6;
 const money = (n: number) => `$${n.toFixed(2)}`;

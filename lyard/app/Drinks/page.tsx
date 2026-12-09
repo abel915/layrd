@@ -125,8 +125,7 @@ export default function DrinksPage() {
 
   const openModal = (p: CatalogProduct) => {
     const sizes = getSizes(p.productID);
-    const fallback = sizes?.find((s) => s.label.toLowerCase() === "medium") ?? sizes?.[0];
-    setSelectedSize(fallback?.label ?? p.sizes[0] ?? "");
+    setSelectedSize(sizes?.[0]?.label ?? p.sizes[0] ?? "");
     setQuantity(1);
     setSelected(p);
   };
@@ -154,7 +153,8 @@ export default function DrinksPage() {
   const groups: { title: string; key: keyof Filters; items: { value: string; label: string }[] }[] = [
     { title: "Categories", key: "categories", items: options.categories.map((c) => ({ value: c, label: c })) },
     { title: "Price", key: "prices", items: options.prices.map((r) => ({ value: r.id, label: r.label })) },
-    { title: "Size", key: "sizes", items: options.sizes.map((s) => ({ value: s, label: s })) },
+    // Every drink is 150 ml, so a size filter with one choice is left out
+    { title: "Size", key: "sizes", items: options.sizes.length > 1 ? options.sizes.map((s) => ({ value: s, label: s })) : [] },
     { title: "Flavor Profile", key: "flavors", items: options.flavors.map((f) => ({ value: f, label: f })) },
     { title: "Sweetness", key: "sweetness", items: options.sweetness.map((s) => ({ value: s, label: SWEETNESS_LABELS[s] ?? s })) },
   ];
@@ -275,6 +275,15 @@ export default function DrinksPage() {
 
                 <hr className={styles.modalDivider} />
 
+                {/* Drinks come in one size, so it's shown rather than picked */}
+                {sizeChoices.length <= 1 ? (
+                  sizeChoices[0] && (
+                    <div className={styles.optionGroup}>
+                      <span className={styles.optionLabel}>SIZE</span>
+                      <span className={styles.modalSubtitle}>{sizeChoices[0].label}</span>
+                    </div>
+                  )
+                ) : (
                 <div className={styles.optionGroup}>
                   <span className={styles.optionLabel}>SIZE</span>
                   <div className={styles.sizeButtons}>
@@ -291,6 +300,7 @@ export default function DrinksPage() {
                     ))}
                   </div>
                 </div>
+                )}
 
                 <div className={styles.actionRow}>
                   <div className={styles.qtyContainer}>

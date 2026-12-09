@@ -2,8 +2,12 @@
 //
 // Emulators (npm run dev:firebase, npm test): FIRESTORE_EMULATOR_HOST and
 // FIREBASE_AUTH_EMULATOR_HOST are set, so no credentials are needed.
-// Real project (npm run dev): set FIREBASE_SERVICE_ACCOUNT_FILE in .env.local
-// to the service-account JSON downloaded from the Firebase console.
+// Real project, credentials from the first of these that is set:
+//   FIREBASE_SERVICE_ACCOUNT       the whole service-account JSON as one value
+//                                  (what to use on Vercel)
+//   FIREBASE_CLIENT_EMAIL +        the two fields of that JSON on their own;
+//   FIREBASE_PRIVATE_KEY           "\n" in the key is turned into real line breaks
+//   FIREBASE_SERVICE_ACCOUNT_FILE  path to the JSON file (local .env.local)
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { cert, getApps, initializeApp, type AppOptions } from "firebase-admin/app";
@@ -15,11 +19,42 @@ const projectId =
 
 const usingEmulators = Boolean(process.env.FIRESTORE_EMULATOR_HOST);
 
+type ServiceAccountJson = { project_id?: string; client_email?: string; private_key?: string };
+
+/** Service-account key from the environment, or null to run without one. */
+export function serviceAccountFromEnv(env: NodeJS.ProcessEnv = process.env): ServiceAccountJson | null {
+  const json = env.FIREBASE_SERVICE_ACCOUNT?.trim();
+  if (json) {
+    try {
+      return JSON.parse(json) as ServiceAccountJson;
+    } catch {
+      // Pasted on one line with the key's line breaks turned into real ones
+      return JSON.parse(json.replace(/\r?\n/g, "\\n")) as ServiceAccountJson;
+    }
+  }
+  if (env.FIREBASE_CLIENT_EMAIL && env.FIREBASE_PRIVATE_KEY) {
+    return {
+      project_id: env.GCLOUD_PROJECT ?? env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+      client_email: env.FIREBASE_CLIENT_EMAIL,
+      private_key: env.FIREBASE_PRIVATE_KEY,
+    };
+  }
+  const file = env.FIREBASE_SERVICE_ACCOUNT_FILE;
+  if (file) return JSON.parse(readFileSync(path.resolve(process.cwd(), file), "utf8")) as ServiceAccountJson;
+  return null;
+}
+
 function options(): AppOptions {
-  const file = process.env.FIREBASE_SERVICE_ACCOUNT_FILE;
-  if (usingEmulators || !file) return { projectId };
-  const key = JSON.parse(readFileSync(path.resolve(process.cwd(), file), "utf8"));
-  return { projectId: key.project_id ?? projectId, credential: cert(key) };
+  if (usingEmulators) return { projectId };
+  const key = serviceAccountFromEnv();
+  if (!key) return { projectId };
+  // A pasted key may keep its line breaks escaped
+  const privateKey = key.private_key?.replace(/\\n/g, "\n");
+  const keyProject = key.project_id ?? projectId;
+  return {
+    projectId: keyProject,
+    credential: cert({ projectId: keyProject, clientEmail: key.client_email, privateKey }),
+  };
 }
 
 const app = getApps()[0] ?? initializeApp(options());
@@ -52,4 +87,5 @@ export const COLLECTIONS = {
   reviews: "reviews",
   quoteRequests: "quoteRequests",
   taxDocuments: "taxDocuments",
+  releases: "releases",
 } as const;

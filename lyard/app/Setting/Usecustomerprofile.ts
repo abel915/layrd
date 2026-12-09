@@ -15,7 +15,7 @@ import {
  * Starts from the account's own details (AuthContext) and layers on what they saved.
  */
 export function useCustomerProfile() {
-  const { user: authUser } = useAuth();
+  const { user: authUser, refresh } = useAuth();
   const user = authUser as unknown as AuthUserLike | null | undefined;
 
   const identity = identityOf(user);
@@ -30,10 +30,13 @@ export function useCustomerProfile() {
     if (!identity) return;
     let cancelled = false;
 
-    profileStore.load(identity).then((saved) => {
-      if (cancelled) return;
-      setState({ identity, profile: buildProfile({ id, name, email, phone }, saved) });
-    });
+    profileStore
+      .load(identity)
+      .catch(() => null) // still show the page from the sign-in details
+      .then((saved) => {
+        if (cancelled) return;
+        setState({ identity, profile: buildProfile({ id, name, email, phone }, saved) });
+      });
 
     return () => {
       cancelled = true;
@@ -48,8 +51,9 @@ export function useCustomerProfile() {
       if (!identity) throw new Error("Sign in to save your account settings.");
       await profileStore.save(identity, next);
       setState({ identity, profile: next });
+      void refresh(); // the header and other pages pick up a new name
     },
-    [identity]
+    [identity, refresh]
   );
 
   return { identity, profile, loading, save };

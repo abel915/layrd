@@ -1,7 +1,7 @@
 .wrap { max-width: 30rem; margin: 0 auto; display: grid; gap: 1.5rem; text-align: center; }
 
 .title { margin: 0; font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: 0.05em; }
-.message { margin: 0.5rem auto 0; max-width: 20rem; font-size: 0.75rem; color: #666; }
+.message { margin: 0.5rem auto 0; max-width: 20rem; font-size: 0.75rem; color: var(--c-muted); }
 
 .strip {
   display: grid;
@@ -11,7 +11,7 @@
 }
 .strip > div { display: grid; gap: 0.3rem; padding: 0.8rem 0.5rem; font-size: 0.75rem; }
 .strip > div + div { border-left: 1px solid #e6dd9a; }
-.stripLabel { font-size: 0.6rem; letter-spacing: 0.08em; color: #666; }
+.stripLabel { font-size: 0.6rem; letter-spacing: 0.08em; color: var(--c-muted); }
 .gold { color: #d9a21b; }
 
 .summary {
@@ -19,9 +19,9 @@
   gap: 0.9rem;
   padding: 1.25rem;
   text-align: left;
-  border: 1px solid #e3d9a8;
+  border: 1px solid var(--c-gold-line);
   border-top: 3px solid #e6c200;
-  background: #fffdf2;
+  background: var(--c-cream);
 }
 .summary h2 { margin: 0; font-size: 1.1rem; font-weight: 600; }
 
@@ -29,13 +29,13 @@
 .lines li { display: grid; grid-template-columns: 2.75rem 1fr auto; gap: 0.75rem; align-items: center; }
 .lines img, .noImg {
   width: 2.75rem; height: 2.75rem; border-radius: 8px;
-  border: 2px solid #d9a21b; object-fit: cover; background: #f1f3f5;
+  border: 2px solid #d9a21b; object-fit: cover; background: var(--c-soft);
 }
 .lineName { font-size: 0.8rem; font-weight: 600; }
-.lineMeta { font-size: 0.65rem; color: #777; }
+.lineMeta { font-size: 0.65rem; color: var(--c-faint); }
 .linePrice { font-size: 0.8rem; font-weight: 600; }
 
-.rows { margin: 0; display: grid; gap: 0.4rem; padding-top: 0.75rem; border-top: 1px solid #e6e0c0; font-size: 0.75rem; }
+.rows { margin: 0; display: grid; gap: 0.4rem; padding-top: 0.75rem; border-top: 1px solid var(--c-gold-line); font-size: 0.75rem; }
 .rows div { display: flex; justify-content: space-between; }
 .rows dt, .rows dd { margin: 0; }
 .after { font-size: 0.8rem; }
@@ -43,7 +43,7 @@
 
 .total {
   display: flex; justify-content: space-between;
-  padding-top: 0.75rem; border-top: 1px solid #e6e0c0;
+  padding-top: 0.75rem; border-top: 1px solid var(--c-gold-line);
   font-size: 1.3rem; font-weight: 700;
 }
 

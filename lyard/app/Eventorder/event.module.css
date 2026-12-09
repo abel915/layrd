@@ -5,14 +5,14 @@
   --gold: #e6c200;
   --amber: #d9a21b;
   --blue: #1e88e5;
-  --ink: #111;
-  --field: #e4e4e4;
-  --field-border: #8a8a8a;
-  --pill: #d6d6d6;
+  --ink: var(--c-ink-2);
+  --field: var(--c-soft);
+  --field-border: var(--c-faint);
+  --pill: var(--c-line);
 
   font-family: var(--font-montserrat), Montserrat, system-ui, sans-serif;
   color: var(--ink);
-  background: #fff;
+  background: var(--c-paper);
   min-height: 100vh;
   border-top: 2px solid var(--gold);
   padding: 3.5rem clamp(1rem, 5vw, 4rem) 3rem;
@@ -45,13 +45,13 @@
 .back { 
   font-size: 0.7rem; 
   text-decoration: underline; 
-  color: #111; 
+  color: var(--c-ink-2); 
 }
 
 .heading {
   margin: 0.75rem 0 0;
   padding-bottom: 0.35rem;
-  border-bottom: 1px solid #e6e6e6;
+  border-bottom: 1px solid var(--c-line);
   font-size: 1.35rem;
   font-weight: 500;
 }
@@ -64,7 +64,7 @@
   width: 100%;
   min-height: 11rem;
   padding: 0.5rem 0.625rem;
-  border: 1px solid #000;
+  border: 1px solid var(--c-ink);
   border-radius: 0;
   font: inherit;
   font-size: 0.85rem;
@@ -72,7 +72,7 @@
 }
 
 .comment::placeholder {
-  color: #333;
+  color: var(--c-ink-3);
   font-size: 0.6rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -159,9 +159,9 @@
 .select {
   width: 8.5rem;
   padding: 0.35rem 1.8rem 0.35rem 0.5rem;
-  border: 1px solid #000;
+  border: 1px solid var(--c-ink);
   border-radius: 3px;
-  background: #fff
+  background: var(--c-paper)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
     no-repeat right 0.55rem center;
   appearance: none;
@@ -171,8 +171,8 @@
 
 .field .select {
   width: 8.5rem;
-  background-color: #fff;
-  border-color: #000;
+  background-color: var(--c-paper);
+  border-color: var(--c-ink);
   font-size: 0.75rem;
 }
 
@@ -231,9 +231,9 @@
   display: grid;
   gap: 0.9rem;
   padding: 1.25rem;
-  border: 1px solid #e3d9a8;
+  border: 1px solid var(--c-gold-line);
   border-top: 3px solid var(--gold);
-  background: #fffdf2;
+  background: var(--c-cream);
 }
 
 .summaryTitle { 
@@ -264,11 +264,11 @@
   border-radius: 8px; 
   border: 2px solid #d9a21b; 
   object-fit: cover; 
-  background: #f1f3f5; 
+  background: var(--c-soft); 
 }
 
 .lineName { font-size: 0.8rem; font-weight: 600; }
-.lineMeta { font-size: 0.65rem; color: #777; }
+.lineMeta { font-size: 0.65rem; color: var(--c-faint); }
 .linePrice { font-size: 0.8rem; font-weight: 600; }
 
 .totals { 
@@ -276,7 +276,7 @@
   display: grid; 
   gap: 0.4rem; 
   padding-top: 0.75rem; 
-  border-top: 1px solid #e6e0c0; 
+  border-top: 1px solid var(--c-gold-line); 
   font-size: 0.75rem; 
 }
 
@@ -287,7 +287,7 @@
   display: flex;
   justify-content: space-between;
   padding-top: 0.75rem;
-  border-top: 1px solid #e6e0c0;
+  border-top: 1px solid var(--c-gold-line);
   font-size: 1.3rem;
   font-weight: 700;
 }
@@ -298,7 +298,7 @@
   font-weight: 700;
 }
 
-.promo { display: flex; border: 1px solid #cfcfcf; background: #fff; }
+.promo { display: flex; border: 1px solid var(--c-line); background: var(--c-paper); }
 .promo input { flex: 1; min-width: 0; padding: 0.6rem 0.75rem; border: 0; font: inherit; font-size: 0.75rem; }
 .promo button { padding: 0 1rem; border: 0; background: none; font: inherit; font-size: 0.7rem; cursor: pointer; }
 
@@ -327,7 +327,7 @@
 .slotThumb,
 .choiceImg {
   overflow: hidden;
-  background: #f1f3f5;
+  background: var(--c-soft);
   border: 2px solid var(--amber);
 }
 
@@ -382,8 +382,8 @@
   padding: 0.55rem 1.6rem;
   border: 1px solid #d0d0d0;
   border-radius: 999px;
-  background: #fff;
-  color: #777;
+  background: var(--c-paper);
+  color: var(--c-faint);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
@@ -393,7 +393,7 @@
 .remove {
   border: 0;
   background: none;
-  color: #999;
+  color: var(--c-faint);
   font: inherit;
   font-size: 0.75rem;
   text-decoration: underline;
@@ -434,9 +434,9 @@
 .size {
   flex: 0 0 auto;
   padding: 0.65rem 0.85rem;
-  border: 1px solid #000;
-  background: #fff;
-  color: #333;
+  border: 1px solid var(--c-ink);
+  background: var(--c-paper);
+  color: var(--c-ink-3);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
@@ -457,14 +457,14 @@
 .qty {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #e3e3e3;
+  border: 1px solid var(--c-line);
 }
 
 .qty button {
   width: 2.25rem;
   height: 2.5rem;
   border: 0;
-  background: #fff;
+  background: var(--c-paper);
   font: inherit;
   font-size: 1rem;
   cursor: pointer;
@@ -503,7 +503,7 @@
   max-height: calc(100vh - 2rem);
   padding: 0;
   border: 0;
-  background: #fff;
+  background: var(--c-paper);
   color: var(--ink);
   font-family: var(--font-montserrat), Montserrat, system-ui, sans-serif;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
@@ -532,7 +532,7 @@
 .dialogSub {
   margin: 0.5rem 0 1.75rem;
   text-align: center;
-  color: #666;
+  color: var(--c-muted);
   font-size: 0.85rem;
 }
 
@@ -580,7 +580,7 @@
 .choicePrice {
   margin: 0;
   font-size: 0.75rem;
-  color: #777;
+  color: var(--c-faint);
 }
 
 .selectBtn {
@@ -674,7 +674,7 @@
 
 .introText {
   margin: 0;
-  color: #555;
+  color: var(--c-muted);
   font-size: 0.9rem;
   line-height: 1.6;
 }

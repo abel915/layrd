@@ -25,17 +25,29 @@ function write(key: string, value: unknown) {
   }
 }
 
+// The draft is in localStorage: a new customer may leave this tab to confirm their
+// email and sign up, and the bundle has to still be there when they come back.
 export function saveBundleDraft(draft: BundleDraft) {
-  write(DRAFT_KEY, draft);
+  try {
+    window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  } catch {
+    /* storage full or blocked: the checkout page will show "nothing to check out" */
+  }
 }
 
 export function loadBundleDraft(): BundleDraft | null {
-  return read<BundleDraft>(DRAFT_KEY);
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(DRAFT_KEY);
+    return raw ? (JSON.parse(raw) as BundleDraft) : null;
+  } catch {
+    return null;
+  }
 }
 
 export function clearBundleDraft() {
   try {
-    window.sessionStorage.removeItem(DRAFT_KEY);
+    window.localStorage.removeItem(DRAFT_KEY);
   } catch {
     /* ignore */
   }

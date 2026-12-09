@@ -1,10 +1,10 @@
 .page {
   font-family: var(--font-montserrat), Montserrat, system-ui, sans-serif;
-  color: #111;
+  color: var(--c-ink-2);
   border-top: 2px solid #e6c200;
   padding: 3rem clamp(1rem, 5vw, 4rem) 4rem;
   min-height: 70vh;
-  background: #fff;
+  background: var(--c-paper);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -35,7 +35,7 @@
 .confirmHeader p {
   margin: 0;
   font-size: 0.8rem;
-  color: #666;
+  color: var(--c-muted);
 }
 
 .metaBanner {
@@ -43,8 +43,8 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 1rem;
-  border: 1px solid #e3d9a8;
-  background: #fffdf2;
+  border: 1px solid var(--c-gold-line);
+  background: var(--c-cream);
   text-align: center;
 }
 
@@ -57,7 +57,7 @@
   font-size: 0.65rem;
   font-weight: 600;
   text-transform: uppercase;
-  color: #777;
+  color: var(--c-faint);
 }
 
 .metaValue {
@@ -75,9 +75,9 @@
   display: grid;
   gap: 1rem;
   padding: 1.25rem;
-  border: 1px solid #e3d9a8;
+  border: 1px solid var(--c-gold-line);
   border-top: 3px solid #e6c200;
-  background: #fffdf2;
+  background: var(--c-cream);
 }
 
 .summaryTitle {
@@ -108,11 +108,11 @@
   border-radius: 8px;
   border: 2px solid #d9a21b;
   object-fit: cover;
-  background: #f1f3f5;
+  background: var(--c-soft);
 }
 
 .lineName { font-size: 0.8rem; font-weight: 600; }
-.lineMeta { font-size: 0.65rem; color: #777; }
+.lineMeta { font-size: 0.65rem; color: var(--c-faint); }
 .linePrice { font-size: 0.8rem; font-weight: 600; }
 
 .totals {
@@ -120,7 +120,7 @@
   display: grid;
   gap: 0.4rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #e6e0c0;
+  border-top: 1px solid var(--c-gold-line);
   font-size: 0.75rem;
 }
 
@@ -133,7 +133,7 @@
 
 .balanceRow {
   font-weight: 600;
-  color: #111;
+  color: var(--c-ink-2);
   padding-top: 0.25rem;
 }
 
@@ -141,7 +141,7 @@
   display: flex;
   justify-content: space-between;
   padding-top: 0.75rem;
-  border-top: 1px solid #e6e0c0;
+  border-top: 1px solid var(--c-gold-line);
   font-size: 1.2rem;
   font-weight: 700;
 }
@@ -162,26 +162,26 @@
   display: grid;
   justify-items: center;
   gap: 0.4rem;
-  color: #aaa;
+  color: var(--c-faint);
 }
 
 .dot {
   width: 0.9rem;
   height: 0.9rem;
   border-radius: 50%;
-  border: 2px solid #ccc;
-  background: #fff;
+  border: 2px solid var(--c-line);
+  background: var(--c-paper);
 }
 
-.timeline li.done { color: #111; }
+.timeline li.done { color: var(--c-ink-2); }
 .timeline li.done .dot { background: #e6c200; border-color: #e6c200; }
-.timeline li.current { color: #111; font-weight: 700; }
+.timeline li.current { color: var(--c-ink-2); font-weight: 700; }
 .timeline li.current .dot { background: #000; border-color: #000; box-shadow: 0 0 0 4px #f3e9a8; }
 
 .cancelled {
   margin: 0;
   padding: 0.75rem 1rem;
-  background: #fdf1f1;
+  background: var(--c-cream);
   color: #7a1818;
   font-size: 0.8rem;
   text-align: center;
@@ -190,7 +190,7 @@
 .note {
   margin: 0;
   font-size: 0.7rem;
-  color: #666;
+  color: var(--c-muted);
   text-align: center;
 }
 
@@ -204,9 +204,9 @@
 .complete {
   display: block;
   padding: 0.95rem 1rem;
-  border: 1px solid #000;
-  background: #fff;
-  color: #000;
+  border: 1px solid var(--c-ink);
+  background: var(--c-paper);
+  color: var(--c-ink);
   font: inherit;
   font-size: 0.75rem;
   letter-spacing: 0.18em;
@@ -227,7 +227,7 @@
 .lookup p { margin: 0; }
 .lookupForm { display: grid; gap: 1rem; text-align: left; }
 .lookupForm label { display: grid; gap: 0.3rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
-.lookupForm input { padding: 0.7rem 0.75rem; border: 1px solid #cfcfcf; font: inherit; font-size: 0.85rem; }
+.lookupForm input { padding: 0.7rem 0.75rem; border: 1px solid var(--c-line); font: inherit; font-size: 0.85rem; }
 .lookupForm button {
   padding: 0.85rem 2rem; border: 0; background: #000; color: #fff;
   font: inherit; font-size: 0.75rem; letter-spacing: 0.18em; cursor: pointer;

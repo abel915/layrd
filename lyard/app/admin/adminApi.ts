@@ -101,3 +101,26 @@ export const shortDate = (value?: string) => {
   const d = new Date(value);
   return Number.isNaN(d.getTime()) ? "—" : new Intl.DateTimeFormat("en-CA", { dateStyle: "medium" }).format(d);
 };
+
+/* ---------- Top-bar search ---------- */
+
+const SEARCH_EVENT = "layrd-admin-search";
+
+/** Called by the admin top bar's search box. */
+export function announceAdminSearch(term: string) {
+  window.dispatchEvent(new CustomEvent(SEARCH_EVENT, { detail: term }));
+}
+
+/**
+ * Lets a page's own search box follow the top-bar search: picks up ?q= when the
+ * page opens, and any new search typed while the page is already open.
+ */
+export function useAdminSearch(setQuery: (q: string) => void) {
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) Promise.resolve().then(() => setQuery(q));
+    const onSearch = (e: Event) => setQuery(String((e as CustomEvent).detail ?? ""));
+    window.addEventListener(SEARCH_EVENT, onSearch);
+    return () => window.removeEventListener(SEARCH_EVENT, onSearch);
+  }, [setQuery]);
+}

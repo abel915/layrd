@@ -1,4 +1,5 @@
-/* LÄYRD login: frosted-glass cards over the photo background (matches the Figma "Login Page") */
+/* LÄYRD login: frosted-glass cards over the photo background (matches the Figma "Login Page").
+   Same look in light and dark mode: the glass cards sit on the photo, not on the page colour. */
 .page {
   --ink: #2b2118;
   --ink-soft: rgba(43, 33, 24, .72);

@@ -8,7 +8,7 @@ import { ALLERGY_DISCLAIMER } from "@/lib/catelog/dataAllergens";
 
 // /info: the footer's Shipping, FAQ, About, Privacy, Terms and Community links.
 // Edit the wording here; each section has an id the links jump to (/info#faq, ...).
-export const metadata = { title: "LÄYRD · Info & policies" };
+export const metadata = { title: "Info & policies" };
 
 const SECTIONS = [
   ["shipping", "Shipping & pickup"],

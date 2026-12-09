@@ -41,7 +41,7 @@ export default function RegularOrderConfirmationPage() {
           </div>
         ) : (
           <OrderConfirmation
-            message={`Thank you for your order. We're preparing your selections. A receipt was sent to ${order.email}.`}
+            message={`Thank you for your order. We're preparing your selections. Keep this page as your receipt: use Print / Save receipt below.`}
             orderNumber={order.reference}
             infoLabel={order.method === "delivery" ? "DOORDASH DELIVERY ESTIMATE" : "PICKUP"}
             infoValue={order.estimate}

@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -6,6 +7,9 @@ const nextConfig: NextConfig = {
   // the same Wi-Fi) loaded the page but no JavaScript, so no button worked. These are
   // the private network ranges; production builds ignore this setting.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*"],
+  // The repo's top folder (and the Windows user folder) also have a package-lock.json, so
+  // Next.js guessed the wrong project root and warned on every start. The app is this folder.
+  turbopack: { root: path.resolve(__dirname) },
 };
 
 export default nextConfig;

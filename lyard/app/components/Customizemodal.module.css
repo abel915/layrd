@@ -6,16 +6,16 @@
 .backdrop {
   /* colours */
   --amber: #d9a21b;
-  --rule: #e6d9a6;
-  --ink: #111;
+  --rule: var(--c-gold-line);
+  --ink: var(--c-ink-2);
   --dark: #000;
   --dark-hover: #222;
   --on-dark: #fff;
-  --muted: #777;
-  --subtle: #555;
-  --control-line: #ddd;
-  --surface: #fff;
-  --image-bg: #f1f3f5;
+  --muted: var(--c-faint);
+  --subtle: var(--c-muted);
+  --control-line: var(--c-line);
+  --surface: var(--c-paper);
+  --image-bg: var(--c-soft);
   --blue: #1e88e5;
   --overlay: rgb(0 0 0 / 0.55);
   --shadow-modal: 0 1rem 3rem rgb(0 0 0 / 0.25);
@@ -222,6 +222,24 @@
   transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
+/* "4 cans" and "Save $2" under a size option */
+.cans {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.saving {
+  display: block;
+  margin-top: 2px;
+  color: var(--amber);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 .sizeBtn:hover {
   border-color: var(--amber);
 }
@@ -344,7 +362,7 @@
 .allergenChip {
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: #fff;
+  background: var(--c-paper);
   border: 1px solid #9fd1ab;
   color: #1e4d31;
   font-size: var(--text-note);

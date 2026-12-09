@@ -1,5 +1,6 @@
 'use client';
 
+import { INSTAGRAM_URL } from "@/lib/Intergration/social";
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -73,7 +74,7 @@ export default function LoginForm() {
           <section className={`${styles.glass} ${styles.loginCard}`} aria-labelledby="login-title">
             <div className={styles.cardTop}>
               <h1 id="login-title" className={styles.title}>Log in</h1>
-              <Link href="/Signup" className={styles.signUp}>Sign up</Link>
+              <Link href={next ? `/Signup?next=${encodeURIComponent(next)}` : '/Signup'} className={styles.signUp}>Sign up</Link>
             </div>
 
             {(reason || justReset) && (
@@ -85,10 +86,8 @@ export default function LoginForm() {
             <div className={styles.brandRow}>
               <span className={styles.swirl}><Swirl /></span>
               <div className={styles.social}>
-                <a href="https://facebook.com" aria-label="LÄYRD on Facebook">
-                  <Icon><circle cx="12" cy="12" r="9" /><path d="M13.5 8.5h-1a1.5 1.5 0 0 0-1.5 1.5v9M9.5 12.5h4.5" /></Icon>
-                </a>
-                <a href="https://instagram.com" aria-label="LÄYRD on Instagram">
+                {/* LÄYRD has no Facebook page, so only its real Instagram is linked */}
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="LÄYRD on Instagram">
                   <Icon><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.5" /><circle cx="16.8" cy="7.2" r=".6" fill="currentColor" /></Icon>
                 </a>
               </div>

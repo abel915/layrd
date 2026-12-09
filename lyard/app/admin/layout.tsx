@@ -8,38 +8,11 @@ import { Montserrat } from 'next/font/google';
 import { RequireRole } from '@/app/components/RequiredRoles';
 import { useAuth } from '@/app/context/AuthContext';
 import { THEMES, type AdminTheme } from './adminStyles';
+import { ADMIN_PAGES } from './adminPages';
+import { announceAdminSearch } from './adminApi';
+import { setTheme, useTheme } from '@/lib/theme';
 
-// The admin's light/dark choice is remembered in this browser.
-const THEME_KEY = 'layrd-admin-theme';
-const themeListeners = new Set<() => void>();
-
-function readTheme(): AdminTheme {
-    try {
-        return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
-    } catch {
-        return 'dark';
-    }
-}
-
-function saveTheme(theme: AdminTheme) {
-    try {
-        localStorage.setItem(THEME_KEY, theme);
-    } catch {
-        /* storage blocked: the choice just won't be remembered */
-    }
-    themeListeners.forEach((listener) => listener());
-}
-
-function useAdminTheme(): AdminTheme {
-    return React.useSyncExternalStore(
-        (listener) => {
-            themeListeners.add(listener);
-            return () => themeListeners.delete(listener);
-        },
-        readTheme,
-        () => 'dark',
-    );
-}
+// Light/dark is the same choice as the rest of the site (lib/theme.ts).
 
 // Layout follows the team's Figma (low-fi & prototyping > "Admin Dashboard"):
 // dark charcoal, gold accents, icon sidebar, "LÄYRD Admin" top bar.
@@ -74,18 +47,7 @@ function Icon({ name, className = 'h-5 w-5' }: { name: string; className?: strin
 }
 
 // Pages that don't exist yet have no href and show as "coming soon".
-const navLinks: { label: string; icon: string; href?: string }[] = [
-    { label: "Dashboard", icon: "dashboard", href: "/admin/dashboard" },
-    { label: "Products", icon: "products", href: "/admin/productmanagement" },
-    { label: "Bundles", icon: "bundles", href: "/admin/bundles" },
-    { label: "Releases", icon: "releases", href: "/admin/releasemanagment" },
-    { label: "Orders", icon: "orders", href: "/admin/orders" },
-    { label: "Customers", icon: "customers", href: "/admin/customers" },
-    { label: "Wholesale", icon: "wholesale", href: "/admin/wholesale" },
-    { label: "Reviews", icon: "reviews", href: "/admin/reviews" },
-    { label: "Promotions", icon: "promotions", href: "/admin/promotions" },
-    { label: "Analytics", icon: "analytics", href: "/admin/analytics" },
-];
+const navLinks: { label: string; icon: string; href?: string }[] = ADMIN_PAGES;
 
 // The edit pages belong to a section of the sidebar.
 function sectionOf(pathname: string) {
@@ -103,7 +65,7 @@ function AdminShell({ children }: { children: ReactNode }) {
     const { user, signOut } = useAuth();
     const current = sectionOf(pathname);
     const displayName = user?.name || user?.email || "Admin Profile";
-    const theme = useAdminTheme();
+    const theme: AdminTheme = useTheme();
     const nextTheme: AdminTheme = theme === "dark" ? "light" : "dark";
 
     async function handleSignOut() {
@@ -111,9 +73,18 @@ function AdminShell({ children }: { children: ReactNode }) {
         router.replace("/login");
     }
 
+    function handleSearch(e: React.FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        const term = String(new FormData(e.currentTarget).get("q") ?? "").trim();
+        const target = pathname.startsWith("/admin/customers") ? "/admin/customers" : "/admin/orders";
+        router.push(term ? `${target}?q=${encodeURIComponent(term)}` : target);
+        if (pathname.startsWith(target)) announceAdminSearch(term);
+    }
+
     return (
         // admin container
         <div
+            data-admin
             className={`${montserrat.variable} min-h-screen bg-[var(--a-page)] text-[var(--a-text)] transition-colors md:flex`}
             style={{
                 ...(THEMES[theme] as React.CSSProperties),
@@ -174,10 +145,10 @@ function AdminShell({ children }: { children: ReactNode }) {
                         <Icon name="bundles" />
                         Wholesale portal
                     </Link>
-                    <span aria-disabled="true" title="Coming soon" className="flex items-center gap-3 px-3 py-2 text-sm text-[var(--a-faint)]">
+                    <Link href="/Setting" className="flex items-center gap-3 rounded-sm px-3 py-2 text-sm text-[var(--a-text-2)] hover:bg-[var(--a-hover)] hover:text-[var(--a-gold)]">
                         <Icon name="settings" />
-                        Settings
-                    </span>
+                        Account settings
+                    </Link>
                     <button
                         type="button"
                         onClick={handleSignOut}
@@ -192,20 +163,25 @@ function AdminShell({ children }: { children: ReactNode }) {
             <div className="min-w-0 flex-1">
                 {/* Top bar */}
                 <header className="grid grid-cols-[1fr_auto] items-center gap-3 border-b border-[var(--a-gold)]/50 bg-[var(--a-panel)] px-4 py-3 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
-                    <label className="flex max-w-xs items-center gap-2 rounded-sm bg-[var(--a-card)] px-3 py-2 text-[var(--a-muted)]">
+                    {/* Enter searches the Customers page when you're on it, otherwise Orders. */}
+                    <form role="search" onSubmit={handleSearch} className="flex max-w-xs items-center gap-2 rounded-sm bg-[var(--a-card)] px-3 py-2 text-[var(--a-muted)]">
                         <Icon name="search" className="h-4 w-4" />
                         <input
+                            type="search"
+                            name="q"
                             placeholder="Search orders, customers..."
                             aria-label="Search orders and customers"
                             className="w-full bg-transparent text-sm text-[var(--a-text)] placeholder:text-[var(--a-muted)] focus:outline-none"
                         />
-                    </label>
+                    </form>
                     <p className={`hidden text-xl font-semibold tracking-[.18em] lg:block ${GOLD_TEXT}`}>LÄYRD Admin</p>
                     <div className="flex items-center justify-end gap-4 text-[var(--a-text-2)]">
-                        <Icon name="bell" />
+                        <Link href="/admin/orders" aria-label="Orders" title="Orders" className="rounded-full p-1 hover:bg-[var(--a-hover)] hover:text-[var(--a-gold)]">
+                            <Icon name="bell" />
+                        </Link>
                         <button
                             type="button"
-                            onClick={() => saveTheme(nextTheme)}
+                            onClick={() => setTheme(nextTheme)}
                             aria-label={`Switch to ${nextTheme} mode`}
                             title={`Switch to ${nextTheme} mode`}
                             className="rounded-full p-1 hover:bg-[var(--a-hover)] hover:text-[var(--a-gold)]"

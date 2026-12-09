@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { sizeText } from "@/lib/catelog/dataSize";
 import { useCheckout, useHydrated, type OrderLine } from "@/lib/check-out/checkoutStore";
 import { cartItemToLine } from "@/lib/check-out/CartLine";
 import { formatMoney, type Totals } from "@/lib/check-out/CheckoutPricing";
@@ -26,7 +27,7 @@ export function useOrderLines() {
 export function SummaryLine({ line, actions }: { line: OrderLine; actions?: React.ReactNode }) {
   const total = line.unitPrice * line.quantity;
   const original = (line.originalUnitPrice ?? line.unitPrice) * line.quantity;
-  const meta = [line.group, line.size, line.flavor].filter(Boolean).join(" · ");
+  const meta = [line.group, sizeText(line.size), line.flavor].filter(Boolean).join(" · ");
 
   return (
     <li className={styles.line}>

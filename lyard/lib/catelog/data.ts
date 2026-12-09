@@ -5,7 +5,8 @@ import { Product } from "@/app/types/models";
 /* ------------------------------------------------------------------ */
 
 export const CATEGORIES = ["Cakes", "Coffee", "Bundles", "Limited"] as const;
-export const SIZES = ["150ml", "100ml", "50ml", "4-Pack", "6+ Pack"] as const;
+// Drinks are one 150 ml size; Cake-in-a-Can comes Small (1 can), Medium (4) or Large (6); prices in dataSize.ts.
+export const SIZES = ["150ml", "Small", "Medium", "Large", "4-Pack"] as const;
 export const FLAVORS = ["Fruity", "Cookie", "Chocolatey", "Classic", "Creamy"] as const;
 
 export type Category = (typeof CATEGORIES)[number];
@@ -66,7 +67,7 @@ export const SWEETNESS_LABELS: Record<string, string> = {
 
 type RawProduct = Omit<CatalogProduct, "priceRange">;
 
-const CAN_SIZES: SizeOption[] = ["4-Pack", "6+ Pack"];
+const CAN_SIZES: SizeOption[] = ["Small", "Medium", "Large"];
 
 const rawProducts: RawProduct[] = [
   /* ------------------------------ Drinks ------------------------------ */
@@ -213,7 +214,7 @@ const rawProducts: RawProduct[] = [
     imageUrl: "/images/classic bundle.jpg",
     section: "cake-in-a-can",
     categories: ["Bundles"],
-    sizes: ["4-Pack"],
+    sizes: ["4-Pack"], // a fixed 4-pack: no size picker, just quantity
     flavors: ["Classic", "Creamy"],
   },
   {
@@ -281,7 +282,7 @@ export function filterProducts(list: CatalogProduct[], f: Filters): CatalogProdu
   });
 }
 
-/** Only the filter options that exist in a given list, so the Drinks page doesn't offer "6+ Pack". */
+/** Only the filter options that exist in a given list, so the Drinks page doesn't offer "Large". */
 export function availableOptions(list: CatalogProduct[]) {
   return {
     categories: CATEGORIES.filter((c) => list.some((p) => p.categories.includes(c))),

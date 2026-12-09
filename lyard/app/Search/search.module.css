@@ -1,12 +1,12 @@
 .page {
   --gold: #e6c200;
   --amber: #d9a21b;
-  --rule: #e6d9a6;
-  --muted: #777;
+  --rule: var(--c-gold-line);
+  --muted: var(--c-faint);
 
   font-family: var(--font-montserrat), Montserrat, system-ui, sans-serif;
-  color: #111;
-  background: #fff;
+  color: var(--c-ink-2);
+  background: var(--c-paper);
   max-width: 76rem;
   margin: 0 auto;
   padding: 2rem clamp(1rem, 5vw, 4rem) 4rem;
@@ -30,9 +30,9 @@
   flex: 1;
   min-width: 0;
   padding: 0.7rem 0.9rem;
-  border: 1px solid #cfcfcf;
+  border: 1px solid var(--c-line);
   border-radius: 4px;
-  background: #fff;
+  background: var(--c-paper);
   font: inherit;
   font-size: 0.9rem;
 }
@@ -67,7 +67,7 @@
   margin-top: 1rem;
   padding: 1.25rem;
   border: 1px solid var(--rule);
-  background: #fdfbf4;
+  background: var(--c-cream);
   font-size: 0.85rem;
   line-height: 1.6;
 }
@@ -96,13 +96,13 @@
   overflow: hidden;
   border: 1px solid #eaeaea;
   border-radius: 8px;
-  background: #fff;
+  background: var(--c-paper);
 }
 
 .image {
   position: relative;
   aspect-ratio: 1 / 1;
-  background: #f7f7f7;
+  background: var(--c-soft);
 }
 
 .image img {
@@ -146,7 +146,7 @@
 
 .desc {
   margin: 0;
-  color: #555;
+  color: var(--c-muted);
   font-size: 0.78rem;
   line-height: 1.5;
 }

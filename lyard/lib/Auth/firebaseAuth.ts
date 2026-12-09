@@ -144,6 +144,26 @@ export async function applyVerifyCode(oobCode: string) {
   await call("accounts:update", { oobCode });
 }
 
+/**
+ * Account settings > Security: checks the current password, sets the new one, then
+ * renews the site session (changing a password signs out the old session).
+ */
+export async function changePassword(email: string, currentPassword: string, newPassword: string) {
+  const signedIn = await call<{ idToken: string }>("accounts:signInWithPassword", {
+    email,
+    password: currentPassword,
+    returnSecureToken: true,
+  }).catch(() => {
+    throw new Error("Your current password isn't right.");
+  });
+  const updated = await call<{ idToken?: string }>("accounts:update", {
+    idToken: signedIn.idToken,
+    password: newPassword,
+    returnSecureToken: true,
+  });
+  await startSiteSession(updated.idToken ?? signedIn.idToken);
+}
+
 /** Starts the site session (httpOnly cookie). Returns the user with their role. */
 export async function startSiteSession(idToken: string, name?: string) {
   const res = await fetch("/api/auth/session", {

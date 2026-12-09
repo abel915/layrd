@@ -1,16 +1,15 @@
 "use client";
 
-import { useMemo } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import styles from "./search.module.css";
-import { searchItems } from "@/lib/Search/search";
-import { getSearchItems } from "@/lib/Search/Searchindex";
+import type { SearchItem } from "@/lib/Search/search";
+import type { CatalogProduct } from "@/lib/catelog/data";
+import CustomizeModal from "../components/Customizemodal";
+import { SearchResultGroups, useSiteSearch } from "../components/SearchPanel";
 import { ROUTES } from "@/lib/Routes/Routes";
-
-const money = (n: number) => `$${n.toFixed(2)}`;
 
 function SearchForm({ initial }: { initial: string }) {
   const router = useRouter();
@@ -34,7 +33,7 @@ function SearchForm({ initial }: { initial: string }) {
         name="q"
         type="search"
         className={styles.input}
-        placeholder="Search products…"
+        placeholder="Search cakes, drinks, bundles, help…"
         defaultValue={initial}
         autoComplete="off"
       />
@@ -47,10 +46,20 @@ function SearchForm({ initial }: { initial: string }) {
 
 export default function SearchResults() {
   const params = useSearchParams();
+  const router = useRouter();
   const q = (params.get("q") ?? "").trim();
+  // Same search as the header panel: every product, page and FAQ answer
+  const { catalog, groups } = useSiteSearch(q);
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
+  const [openFaq, setOpenFaq] = useState<string | null>(null);
+  const [product, setProduct] = useState<CatalogProduct | null>(null);
 
-  const items = useMemo(() => getSearchItems(), []);
-  const results = useMemo(() => searchItems(items, q), [items, q]);
+  const pick = (item: SearchItem) => {
+    if (item.kind === "faq") return setOpenFaq((id) => (id === item.id ? null : item.id));
+    const p = item.kind === "product" ? catalog.find((c) => c.productID === item.productID) : undefined;
+    if (p) return setProduct(p);
+    router.push(item.href);
+  };
 
   return (
     <>
@@ -62,47 +71,21 @@ export default function SearchResults() {
         {/* key makes the box reset when the address changes */}
         <SearchForm key={q} initial={q} />
 
-        {q === "" ? (
-          <p className={styles.note}>Type a drink, flavor or product name to search.</p>
-        ) : (
-          <>
-            <p className={styles.count} role="status">
-              {results.length} {results.length === 1 ? "result" : "results"} for “{q}”
-            </p>
-
-            {results.length === 0 ? (
-              <div className={styles.empty}>
-                <p>We couldn&apos;t find anything for “{q}”. Check the spelling or try a shorter word.</p>
-                <p>
-                  Or browse: <Link href={ROUTES.drinks}>Drinks</Link>,{" "}
-                  <Link href={ROUTES.cakeInACan}>Cake-in-a-Can</Link>, <Link href={ROUTES.bundles}>Bundles</Link>.
-                </p>
-              </div>
-            ) : (
-              <ul className={styles.grid}>
-                {results.map((item) => (
-                  <li key={item.id} className={styles.card}>
-                    <div className={styles.image}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      {item.imageUrl ? <img src={item.imageUrl} alt="" /> : null}
-                      {item.tag && <span className={styles.tag}>{item.tag}</span>}
-                    </div>
-                    <div className={styles.body}>
-                      <p className={styles.category}>{item.category}</p>
-                      <h2 className={styles.name}>
-                        <Link href={item.href}>{item.name}</Link>
-                      </h2>
-                      {item.description && <p className={styles.desc}>{item.description}</p>}
-                      {item.price !== undefined && <p className={styles.price}>From {money(item.price)}</p>}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </>
+        {q !== "" && (
+          <p className={styles.count} role="status">
+            {total} {total === 1 ? "result" : "results"} for “{q}”
+          </p>
         )}
+        <SearchResultGroups
+          query={q}
+          groups={groups}
+          openFaq={openFaq}
+          onPick={pick}
+          onSuggestion={(text) => router.push(`${ROUTES.search}?q=${encodeURIComponent(text)}`)}
+        />
       </main>
 
+      {product && <CustomizeModal product={product} breadcrumb="Search" onClose={() => setProduct(null)} />}
       <Footer />
     </>
   );

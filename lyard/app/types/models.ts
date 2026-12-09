@@ -46,7 +46,7 @@ export interface Customer extends User {
 export interface CartItem {
   product: Product;
   quantity: number;
-  /** Chosen size label (e.g. "Large", "4 cans"); product.price is that size's price */
+  /** Chosen size label (e.g. "Medium", "150ml"); product.price is that size's price */
   size?: string;
   flavor?: string;
   /** Lines added together, e.g. one custom bundle */

@@ -143,6 +143,7 @@ function CheckoutPageBody() {
     control,
     trigger,
     getValues,
+    setValue,
     formState: { errors },
   } = useForm<FormValues>({
     mode: "onBlur",
@@ -156,6 +157,37 @@ function CheckoutPageBody() {
       postal: "",
     },
   });
+
+  /* ---------------- Fill in from the customer's saved account settings ---------------- */
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/account/profile", { credentials: "include", cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { profile?: { name?: string; email?: string; phone?: string; address?: Record<string, string> } } | null) => {
+        const p = data?.profile;
+        if (cancelled || !p) return;
+        const saved: Partial<FormValues> = {
+          email: p.email,
+          fullName: p.name,
+          phone: p.phone,
+          street: p.address?.street,
+          city: p.address?.city,
+          province: p.address?.province,
+          postal: p.address?.postal,
+        };
+        // Only empty fields, so nothing the customer already typed is replaced.
+        for (const [key, value] of Object.entries(saved) as [keyof FormValues, string | undefined][]) {
+          if (value && !getValues(key)) setValue(key, value);
+        }
+      })
+      .catch(() => {
+        /* not signed in or offline: the form just starts empty */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [getValues, setValue]);
 
   /* ---------------- DoorDash quote (dummy data) ---------------- */
 

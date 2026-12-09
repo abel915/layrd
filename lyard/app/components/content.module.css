@@ -1,14 +1,14 @@
 /* Shared look for the simple content pages: /contact, /refund and /info */
 .page {
   --gold: #d9a21b;
-  --line: #e2e2e2;
-  --muted: #555;
+  --line: var(--c-line);
+  --muted: var(--c-muted);
 
   max-width: 52rem;
   margin: 0 auto;
   padding: 3rem clamp(1rem, 5vw, 3rem) 4rem;
   font-family: var(--font-montserrat), Montserrat, system-ui, sans-serif;
-  color: #111;
+  color: var(--c-ink-2);
 }
 
 .title {
@@ -30,7 +30,7 @@
   padding: 1.75rem;
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold);
-  background: #fff;
+  background: var(--c-paper);
 }
 
 .field {
@@ -49,9 +49,9 @@
 .field select,
 .field textarea {
   padding: 0.7rem 0.8rem;
-  border: 1px solid #cfcfcf;
-  background: #fff;
-  color: #111;
+  border: 1px solid var(--c-line);
+  background: var(--c-paper);
+  color: var(--c-ink-2);
   font: inherit;
   font-size: 0.9rem;
 }
@@ -104,7 +104,7 @@
 }
 
 .link {
-  color: #111;
+  color: var(--c-ink-2);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -174,7 +174,7 @@
 
 .section p,
 .section li {
-  color: #333;
+  color: var(--c-ink-3);
   line-height: 1.7;
   font-size: 0.92rem;
 }

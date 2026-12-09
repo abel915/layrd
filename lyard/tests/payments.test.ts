@@ -131,23 +131,38 @@ describe("Square (card, Apple Pay, Google Pay)", () => {
     expect(square.createPayment).toHaveBeenCalledTimes(1);
   });
 
-  it("prices sizes and bundle lines from the catalog (Large drink + 4-can cake)", async () => {
+  it("prices pack sizes from the catalog (6 cans of a $9 cake + 4 cans of an $8 cake)", async () => {
     await adminDb.collection("products").doc("3").set({ productID: 3, name: "Oreo Cheesecake", price: 8 });
+    await adminDb.collection("products").doc("4").set({ productID: 4, name: "Fruit Salad", price: 9 });
     const base = order("LYD-SZ1");
     const sized = {
       ...base,
       lines: [
-        { ...base.lines[0], id: "bag:1|Large||bundle-x", quantity: 1, size: "Large", unitPrice: 14, group: "Custom bundle" },
-        { ...base.lines[0], id: "bag:3|4 cans||bundle-x", productId: 3, name: "Oreo Cheesecake", quantity: 1, size: "4 cans", unitPrice: 30, group: "Custom bundle" },
+        { ...base.lines[0], id: "bag:4|Large||bundle-x", productId: 4, name: "Fruit Salad", quantity: 1, size: "Large", unitPrice: 45, group: "Custom bundle" },
+        { ...base.lines[0], id: "bag:3|Medium||bundle-x", productId: 3, name: "Oreo Cheesecake", quantity: 1, size: "Medium", unitPrice: 30, group: "Custom bundle" },
       ],
-      // $14 + $30 = $44 + 5% GST = $46.20
-      totals: { itemCount: 2, originalSubtotal: 44, subtotal: 44, discount: 0, shipping: 0, tax: 2.2, total: 46.2 },
+      // $45 + $30 = $75 + 5% GST = $78.75
+      totals: { itemCount: 2, originalSubtotal: 75, subtotal: 75, discount: 0, shipping: 0, tax: 3.75, total: 78.75 },
     };
     const res = await post(paySquare, "/api/payments/square", { order: sized, sourceId: "tok" });
     expect(res.status).toBe(201);
-    expect(square.createPayment).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 4620 }));
+    expect(square.createPayment).toHaveBeenCalledWith(expect.objectContaining({ amountCents: 7875 }));
     const saved = await savedOrder("LYD-SZ1");
-    expect(saved?.lines.map((l: { unitPrice: number; size: string }) => [l.size, l.unitPrice])).toEqual([["Large", 14], ["4 cans", 30]]);
+    expect(saved?.lines.map((l: { unitPrice: number; size: string }) => [l.size, l.unitPrice])).toEqual([["Large", 45], ["Medium", 30]]);
+  });
+
+  it("a size can't be bought at a made-up price: a $14 Large is refused", async () => {
+    await adminDb.collection("products").doc("4").set({ productID: 4, name: "Fruit Salad", price: 9 });
+    const base = order("LYD-SZ2");
+    const stale = {
+      ...base,
+      lines: [{ ...base.lines[0], id: "bag:4|Large", productId: 4, name: "Fruit Salad", quantity: 1, size: "Large", unitPrice: 14 }],
+      totals: { itemCount: 1, originalSubtotal: 14, subtotal: 14, discount: 0, shipping: 0, tax: 0.7, total: 14.7 },
+    };
+    // The browser's $14 doesn't match the server's $9: refused ("prices have changed"), nothing charged
+    const res = await post(paySquare, "/api/payments/square", { order: stale, sourceId: "tok" });
+    expect(res.status).toBe(409);
+    expect(await savedOrder("LYD-SZ2")).toBeFalsy();
   });
 
   it("applies valid promo codes on the server", async () => {

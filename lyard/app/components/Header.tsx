@@ -2,9 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import CartBadge from "./CartBadge";
+import AdminQuickNav from "./AdminQuickNav";
+import ThemeToggle from "./ThemeToggle";
+import SearchPanel from "./SearchPanel";
 import { ROUTES } from "@/lib/Routes/Routes";
+import { useAuth } from "@/app/context/AuthContext";
+import { ADMIN_PAGES } from "@/app/admin/adminPages";
 
 // Everything the ☰ menu lists, and the "More" dropdown's links
 const MENU_LINKS = [
@@ -30,6 +36,8 @@ const MORE_LINKS = [
 
 const Header = () => {
   const pathname = usePathname();
+  const { can } = useAuth();
+  const isAdmin = can("admin:portal");
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
@@ -73,7 +81,8 @@ const Header = () => {
       </div>
 
       {/* Main Bar */}
-      <div className="flex flex-row items-center justify-between px-8 py-4 max-w-7xl mx-auto">
+      {/* Three columns (menu | logo | icons) so the logo sits in the true centre */}
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 sm:px-8 max-w-7xl mx-auto">
         {/* Hamburger Menu */}
         <button
           type="button"
@@ -81,7 +90,7 @@ const Header = () => {
           aria-expanded={menuOpen}
           aria-controls="site-menu"
           onClick={() => setMenuOpen(true)}
-          className="text-gray-700 text-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
+          className="justify-self-start text-gray-700 text-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -89,27 +98,27 @@ const Header = () => {
         </button>
 
         {/* Logo */}
-        <Link href={ROUTES.main} aria-label="LÄYRD home">
-          <div className="text-3xl font-extrabold tracking-widest font-serif text-black">LÄYRD</div>
+        <Link href={ROUTES.main} className="justify-self-center">
+          <Image
+            src="/layrd-logo.png"
+            alt="LÄYRD home"
+            width={212}
+            height={165}
+            priority
+            className="layrd-logo h-11 w-auto sm:h-14"
+          />
         </Link>
 
         {/* Action Icons */}
-        <div className="flex items-center space-x-4 text-gray-700">
-          {/* Search */}
-          <Link
-            href={ROUTES.search}
-            aria-label="Search"
-            className="inline-flex items-center justify-center text-gray-700"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-          </Link>
+        <div className="flex items-center justify-self-end space-x-3 text-gray-700 sm:space-x-4">
+          {/* Search: opens a panel over this page (no page change) */}
+          <SearchPanel />
+
+          {/* Light / dark mode */}
+          <ThemeToggle className="text-gray-700" />
+
+          {/* Admins only: shield icon with every admin page */}
+          <AdminQuickNav />
 
           {/* Account settings */}
           <Link
@@ -149,7 +158,7 @@ const Header = () => {
       {/* Navigation Sub-menu */}
       <nav
         aria-label="Main"
-        className="flex justify-center items-center space-x-8 py-3 text-xs font-bold uppercase tracking-wider text-black"
+        className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 px-4 py-3 text-xs font-bold uppercase tracking-wider text-black whitespace-nowrap sm:gap-x-8"
       >
         <Link href={ROUTES.drinks} className="hover:underline">
           Drinks
@@ -223,6 +232,21 @@ const Header = () => {
                 {l.label}
               </Link>
             ))}
+            <ThemeToggle
+              variant="row"
+              className="mt-4 border-y border-gray-100 py-3 text-sm font-bold uppercase tracking-wider text-black hover:text-yellow-600"
+            />
+            {/* Admins get every admin page here too */}
+            {isAdmin && (
+              <>
+                <p className="mt-4 text-xs font-bold uppercase tracking-wider text-yellow-600">Admin</p>
+                {ADMIN_PAGES.map((p) => (
+                  <Link key={p.href} href={p.href} className="py-2 text-sm text-gray-700 hover:text-black">
+                    {p.label}
+                  </Link>
+                ))}
+              </>
+            )}
           </nav>
         </div>
       )}

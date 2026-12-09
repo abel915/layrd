@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Product } from "@/app/types/models";
 import { useCart } from "@/app/context/CartContext";
-import { getSizes, getPrice } from "@/lib/catelog/dataSize";
+import { CANS, getSizes, getPrice } from "@/lib/catelog/dataSize";
 import { getAllergenInfo, ALLERGY_DISCLAIMER } from "@/lib/catelog/dataAllergens";
 import styles from "./Customizemodal.module.css";
 import ProductReviews from "./ProductReviews";
@@ -37,6 +37,8 @@ type Props = {
  * add to the real cart. Render it only while a product is selected:
  *   {selected && <CustomizeModal product={selected} onClose={() => setSelected(null)} />}
  */
+const isCakeSize = (label: string) => label in CANS;
+
 export default function CustomizeModal({ product, breadcrumb = "Shop", onClose }: Props) {
   const { addItem } = useCart();
 
@@ -48,10 +50,17 @@ export default function CustomizeModal({ product, breadcrumb = "Shop", onClose }
 
   const [selectedSize, setSelectedSize] = useState(() => {
     const sizes = getSizes(product.productID);
-    const fallback = sizes?.find((s) => s.label.toLowerCase() === "medium") ?? sizes?.[0];
-    return fallback?.label ?? product.sizes[0] ?? "";
+    return sizes?.[0]?.label ?? product.sizes[0] ?? ""; // "Small" for cakes
   });
   const [quantity, setQuantity] = useState(1);
+
+  // Cakes come Small (1 can), Medium (4) or Large (6): each button shows how many
+  // cans and the saving against buying single cans (4 x $8 = $32, so Medium at $30 saves $2).
+  const packs = sizeChoices.length > 1 && sizeChoices.every((s) => isCakeSize(s.label));
+  const single = sizeChoices.find((s) => s.label === "Small")?.price;
+  const cansOf = (label: string) => CANS[label] ?? 1;
+  const saving = (s: { label: string; price: number }) =>
+    single ? Math.max(0, Math.round((single * cansOf(s.label) - s.price) * 100) / 100) : 0;
 
   const gallery = useMemo(
     () => (product.images && product.images.length > 0 ? product.images : [product.imageUrl]),
@@ -131,8 +140,20 @@ export default function CustomizeModal({ product, breadcrumb = "Shop", onClose }
 
           <hr className={styles.divider} />
 
+          {/* One-size products (drinks, the fixed 4-pack bundle) just show their size or pack. */}
+          {sizeChoices.length <= 1 ? (
+            sizeChoices[0] && (
+              <div className={styles.optionGroup}>
+                <span className={styles.optionLabel}>SIZE</span>
+                <span className={styles.subtitle}>
+                  {sizeChoices[0].label}
+                  {isCakeSize(sizeChoices[0].label) ? ` (${cansOf(sizeChoices[0].label)} cans)` : ""}
+                </span>
+              </div>
+            )
+          ) : (
           <div className={styles.optionGroup}>
-            <span className={styles.optionLabel}>SIZE</span>
+            <span className={styles.optionLabel}>{packs ? "CHOOSE YOUR SIZE" : "SIZE"}</span>
             <div className={styles.sizeButtons}>
               {sizeChoices.map((size) => (
                 <button
@@ -143,10 +164,13 @@ export default function CustomizeModal({ product, breadcrumb = "Shop", onClose }
                   onClick={() => setSelectedSize(size.label)}
                 >
                   {size.label.toUpperCase()} · ${size.price}
+                  {packs && <span className={styles.cans}>{cansOf(size.label) === 1 ? "1 can" : `${cansOf(size.label)} cans`}</span>}
+                  {packs && saving(size) > 0 && <span className={styles.saving}>Save ${saving(size)}</span>}
                 </button>
               ))}
             </div>
           </div>
+          )}
 
           <div className={styles.actionRow}>
             <div className={styles.qtyBox}>

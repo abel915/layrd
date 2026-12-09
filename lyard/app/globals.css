@@ -1,12 +1,38 @@
 @import "tailwindcss";
 
-/* LÄYRD is a light design (white pages, black and gold accents). There is no dark
-   theme, so the site stays light even when the computer is in dark mode; otherwise
-   any page without its own background showed black with unreadable dark text. */
+/* Light and dark themes. <html data-theme="light|dark"> is set before the page paints
+   (script in app/layout.tsx); the choice is the visitor's, or their system setting.
+   The shop's CSS uses these --c-* colours instead of fixed greys, so both themes keep
+   LÄYRD's look: white or near-black pages, black and gold accents. */
 :root {
-  --background: #ffffff;
+  --c-paper: #ffffff;
+  --c-soft: #f3f4f6;
+  --c-cream: #fdfbf4;
+  --c-ink: #000000;
+  --c-ink-2: #111111;
+  --c-ink-3: #333333;
+  --c-muted: #555555;
+  --c-faint: #777777;
+  --c-line: #dddddd;
+  --c-gold-line: #e6d9a6;
+  --background: var(--c-paper);
   --foreground: #171717;
-  color-scheme: light; /* form fields, scrollbars and pop-ups stay light too */
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --c-paper: #121212;
+  --c-soft: #1c1c1c;
+  --c-cream: #1a1712;
+  --c-ink: #f5f5f5;
+  --c-ink-2: #ececec;
+  --c-ink-3: #d4d4d4;
+  --c-muted: #b4b4b4;
+  --c-faint: #9a9a9a;
+  --c-line: #353535;
+  --c-gold-line: #5c4d22;
+  --foreground: #ececec;
+  color-scheme: dark; /* form fields, scrollbars and pop-ups follow */
 }
 
 @theme inline {
@@ -26,4 +52,58 @@ body {
   min-height: 100vh;
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Printing an order receipt: only the receipt, no site menus or floating buttons. */
+@media print {
+  body:has([data-receipt]) header,
+  body:has([data-receipt]) footer,
+  body:has([data-receipt]) [data-print-hide],
+  body:has([data-receipt]) [data-floating] {
+    display: none !important;
+  }
+  body:has([data-receipt]) main {
+    border-top: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  [data-receipt] img {
+    max-width: 48px;
+  }
+}
+
+/* Dark theme for Tailwind classes used on shop and portal pages. The admin portal
+   (data-admin) has its own colours, so it is left out. */
+:root[data-theme="dark"] :where(:not([data-admin], [data-admin] *)) {
+  &.bg-white { background-color: var(--c-paper); }
+  &.bg-zinc-50, &.bg-zinc-100, &.bg-gray-50, &.bg-gray-100, &.bg-\[\#faf9f6\] { background-color: var(--c-soft); }
+  &.bg-amber-50, &.bg-yellow-50 { background-color: #2a2312; }
+  &.bg-amber-100 { background-color: #3a2f12; }
+  &.bg-zinc-300 { background-color: #3f3f46; }
+  &.text-black, &.text-zinc-950, &.text-zinc-900 { color: var(--c-ink); }
+  &.text-zinc-800, &.text-zinc-700, &.text-gray-700, &.text-gray-800 { color: var(--c-ink-3); }
+  &.text-zinc-600, &.text-zinc-500, &.text-gray-600, &.text-gray-500 { color: var(--c-muted); }
+  &.text-\[\#735413\], &.text-\[\#9b762e\], &.text-\[\#997127\], &.text-\[\#8b651e\], &.text-amber-700, &.text-yellow-700 { color: #e0b54a; }
+  &.border-zinc-100, &.border-zinc-200, &.border-zinc-300, &.border-gray-100, &.border-gray-200 { border-color: var(--c-line); }
+  &.border-amber-300 { border-color: #6b5420; }
+  &.hover\:bg-amber-50:hover, &.hover\:bg-yellow-50:hover, &.hover\:bg-zinc-50:hover { background-color: #2a2312; }
+  &.hover\:text-black:hover { color: var(--c-ink); }
+  &.divide-zinc-100 > * + *, &.divide-zinc-200 > * + * { border-color: var(--c-line); }
+  /* error and success messages */
+  &.bg-red-50 { background-color: #2a1414; }
+  &.border-red-200 { border-color: #6b2a2a; }
+  &.text-red-800, &.text-red-700 { color: #fca5a5; }
+  &.bg-green-50, &.bg-green-100 { background-color: #12261a; }
+  &.border-green-300 { border-color: #2f6b43; }
+  &.text-green-800, &.text-green-700 { color: #86efac; }
+}
+
+/* Black text stays black on gold buttons. */
+:root[data-theme="dark"] :is(.bg-yellow-400, .bg-yellow-500, .bg-amber-400, .bg-amber-500) {
+  color: #000;
+}
+
+/* Header logo is dark ink on transparent: turn it light in dark mode */
+:root[data-theme="dark"] .layrd-logo {
+  filter: invert(1);
 }

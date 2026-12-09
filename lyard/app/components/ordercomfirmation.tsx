@@ -53,7 +53,7 @@ export default function OrderConfirmation({
   children,
 }: Props) {
   return (
-    <section className={styles.wrap} aria-live="polite">
+    <section className={styles.wrap} aria-live="polite" data-receipt>
       <div>
         <h1 className={styles.title}>{title}</h1>
         <p className={styles.message}>{message}</p>
@@ -119,7 +119,11 @@ export default function OrderConfirmation({
         )}
       </div>
 
-      <div className={styles.actions}>
+      <div className={styles.actions} data-print-hide>
+        {/* No email service yet, so the customer keeps the receipt by printing or saving it as a PDF. */}
+        <button type="button" onClick={() => window.print()} className={styles.secondary}>
+          PRINT / SAVE RECEIPT
+        </button>
         {actions.map((a) =>
           a.href ? (
             <Link key={a.label} href={a.href} className={a.primary ? styles.primary : styles.secondary}>

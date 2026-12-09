@@ -209,11 +209,11 @@ export default function EditProductPage() {
                         </div>
                         <p className="mt-1 text-xs text-[var(--a-faint)]">What the ingredients and packaging cost to make one. Used for the profit report on Analytics.</p>
 
-                        <h3 className={ui.h3}>Size &amp; Pricing</h3>
+                        <h3 className={ui.h3}>Packs / Sizes &amp; Pricing</h3>
                         {sizes && sizes.length > 0 ? (
                             <div className={ui.tableWrap}>
                                 <table className={`${ui.table} min-w-[360px]`}>
-                                    <thead><tr><th className={ui.th}>Size</th><th className={ui.th}>Price</th></tr></thead>
+                                    <thead><tr><th className={ui.th}>Pack / size</th><th className={ui.th}>Price</th></tr></thead>
                                     <tbody>
                                         {sizes.map((s) => (
                                             <tr key={s.label}><td className={`${ui.td} font-semibold capitalize`}>{s.label}</td><td className={ui.td}>${s.price.toFixed(2)}</td></tr>

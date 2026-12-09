@@ -17,13 +17,13 @@ export default function NotFound() {
           padding: "3rem 1rem",
           textAlign: "center",
           fontFamily: "Montserrat, system-ui, sans-serif",
-          color: "#111",
-          background: "#fff",
+          color: "var(--c-ink-2)",
+          background: "var(--c-paper)",
         }}
       >
         <p style={{ margin: 0, color: "#d9a21b", fontWeight: 700, letterSpacing: "0.2em" }}>404</p>
         <h1 style={{ margin: 0, fontSize: "clamp(1.6rem, 4vw, 2.4rem)", letterSpacing: "0.12em" }}>PAGE NOT FOUND</h1>
-        <p style={{ margin: 0, color: "#555" }}>That page doesn&apos;t exist or has moved.</p>
+        <p style={{ margin: 0, color: "var(--c-muted)" }}>That page doesn&apos;t exist or has moved.</p>
         <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", flexWrap: "wrap", marginTop: "0.5rem" }}>
           <Link
             href={ROUTES.main}
@@ -33,7 +33,7 @@ export default function NotFound() {
           </Link>
           <Link
             href={ROUTES.drinks}
-            style={{ padding: "0.7rem 1.4rem", border: "1px solid #000", color: "#000", textDecoration: "none", fontWeight: 600 }}
+            style={{ padding: "0.7rem 1.4rem", border: "1px solid var(--c-ink)", color: "var(--c-ink)", textDecoration: "none", fontWeight: 600 }}
           >
             SEE DRINKS
           </Link>

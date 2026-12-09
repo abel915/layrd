@@ -5,6 +5,7 @@
 // picked up). It's a live stream from Firestore, so when an admin changes the
 // status on /admin/orders this page updates by itself.
 import Link from "next/link";
+import { sizeText } from "@/lib/catelog/dataSize";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import styles from "../components/content.module.css";
@@ -105,7 +106,7 @@ export default function MyOrdersPage() {
               </div>
               {o.lines && (
                 <p className={styles.note} style={{ marginBottom: 0 }}>
-                  {o.lines.map((l) => `${l.quantity}× ${l.name}${l.size ? ` (${l.size})` : ""}`).join(", ")}
+                  {o.lines.map((l) => `${l.quantity}× ${l.name}${l.size ? ` (${sizeText(l.size)})` : ""}`).join(", ")}
                 </p>
               )}
               <Tracker order={o} />

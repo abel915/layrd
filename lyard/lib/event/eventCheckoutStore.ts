@@ -47,20 +47,21 @@ const DRAFT_KEY = "event-checkout-draft";
 const LAST_KEY = "event-last-order";
 const canUse = () => typeof window !== "undefined";
 
+// In localStorage so the draft survives a new customer leaving the tab to sign up.
 export function saveEventDraft(draft: EventOrderDraft) {
-  if (canUse()) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  if (canUse()) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
 }
 export function loadEventDraft(): EventOrderDraft | null {
   if (!canUse()) return null;
   try {
-    const raw = sessionStorage.getItem(DRAFT_KEY);
+    const raw = localStorage.getItem(DRAFT_KEY);
     return raw ? (JSON.parse(raw) as EventOrderDraft) : null;
   } catch {
     return null;
   }
 }
 export function clearEventDraft() {
-  if (canUse()) sessionStorage.removeItem(DRAFT_KEY);
+  if (canUse()) localStorage.removeItem(DRAFT_KEY);
 }
 
 export function saveLastOrder(record: PreorderRecord) {

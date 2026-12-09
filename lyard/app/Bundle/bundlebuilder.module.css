@@ -4,7 +4,7 @@
   margin: 0 auto;
   padding: 40px 24px 60px;
   font-family: "Montserrat", system-ui, sans-serif;
-  color: #000;
+  color: var(--c-ink);
   overflow-x: hidden;
 }
 
@@ -34,11 +34,11 @@
   height: 90px;
   flex-shrink: 0;
   border-radius: 20px;
-  border: 2px dashed #d1d5db;
-  background: #f9fafb;
+  border: 2px dashed var(--c-line);
+  background: var(--c-soft);
   font-size: 32px;
   font-weight: 300;
-  color: #9ca3af;
+  color: var(--c-faint);
   cursor: pointer;
   transition: border-color 0.15s, color 0.15s;
 }
@@ -51,7 +51,7 @@
 .emptyLabel {
   flex: 1;
   min-width: 0;
-  color: #9ca3af;
+  color: var(--c-faint);
   font-weight: 500;
   font-size: 15px;
 }
@@ -97,7 +97,7 @@
   border-radius: 20px;
   border: 2px solid #d4a017;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  background: #f3f4f6;
+  background: var(--c-soft);
   font-size: 10px; /* keeps broken-image alt text small */
 }
 
@@ -114,7 +114,7 @@
 .slotLabel {
   font-family: "Courier New", monospace;
   font-size: 11px;
-  color: #9ca3af;
+  color: var(--c-faint);
   margin-top: 6px;
 }
 
@@ -135,8 +135,8 @@
 
 .changeBtn {
   background: transparent;
-  color: #6b7280;
-  border: 1px solid #d1d5db;
+  color: var(--c-muted);
+  border: 1px solid var(--c-line);
   border-radius: 999px;
   padding: 8px 18px;
   font-family: inherit;
@@ -146,15 +146,15 @@
 }
 
 .changeBtn:hover {
-  border-color: #000;
-  color: #000;
+  border-color: var(--c-ink);
+  color: var(--c-ink);
 }
 
 .removeBtn {
   background: none;
   border: 0;
   padding: 0;
-  color: #9ca3af;
+  color: var(--c-faint);
   font-family: inherit;
   font-size: 11px;
   text-decoration: underline;
@@ -193,9 +193,9 @@
   height: 34px;
   min-width: 110px;
   padding: 0 10px;
-  border: 1px solid #000;
+  border: 1px solid var(--c-ink);
   border-radius: 0;
-  background: #fff;
+  background: var(--c-paper);
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -213,8 +213,8 @@
   min-width: 34px;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid #000;
-  background: #fff;
+  border: 1px solid var(--c-ink);
+  background: var(--c-paper);
   color: #374151;
   font-family: inherit;
   font-size: 12px;
@@ -236,7 +236,7 @@
   gap: 12px;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--c-line);
   font-size: 12px;
   font-weight: 600;
 }
@@ -258,7 +258,7 @@
 /* ---------- Footer ---------- */
 .divider {
   border: 0;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--c-soft);
   margin: 44px 0 32px;
 }
 
@@ -279,7 +279,7 @@
 }
 
 .priceBox {
-  border: 1px solid #000;
+  border: 1px solid var(--c-ink);
   padding: 16px 44px;
   font-size: 16px;
   font-weight: 600;
@@ -297,7 +297,7 @@
   justify-content: space-between;
   gap: 24px;
   min-width: 114px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--c-line);
   padding: 12px 16px;
   font-weight: 600;
 }
@@ -337,7 +337,7 @@
   margin-top: 14px;
   text-align: right;
   font-size: 12px;
-  color: #6b7280;
+  color: var(--c-muted);
 }
 
 /* ---------- Picker modal ---------- */
@@ -354,7 +354,7 @@
 
 .modal {
   position: relative;
-  background: #fff;
+  background: var(--c-paper);
   border: 1px solid #d4a017;
   padding: 36px 32px 32px;
   width: min(580px, 100%);
@@ -384,7 +384,7 @@
 
 .modalSub {
   text-align: center;
-  color: #6b7280;
+  color: var(--c-muted);
   font-size: 14px;
   margin: 10px 0 28px;
 }
@@ -396,7 +396,7 @@
 }
 
 .pickCard {
-  border: 1px solid #ddd;
+  border: 1px solid var(--c-line);
   padding: 24px 16px 20px;
   text-align: center;
 }
@@ -407,7 +407,7 @@
   object-fit: cover;
   border-radius: 20px;
   border: 2px solid #d4a017;
-  background: #f3f4f6;
+  background: var(--c-soft);
 }
 
 .pickName {
@@ -417,7 +417,7 @@
 }
 
 .pickPrice {
-  color: #6b7280;
+  color: var(--c-muted);
   font-size: 12px;
   margin: 6px 0 16px;
 }
@@ -505,7 +505,7 @@
 
 .introText {
   margin: 0;
-  color: #555;
+  color: var(--c-muted);
   font-size: 14px;
 }
 

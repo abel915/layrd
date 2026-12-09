@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { sizeText } from "@/lib/catelog/dataSize";
 import { Montserrat } from "next/font/google";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -50,7 +51,7 @@ export default function OrderConfirmationPage() {
                 ? `Thank you for your order. Send your e-Transfer to finish it; we'll start preparing it once the money arrives.`
                 : payAtPickup
                   ? `Thank you for your order. We're preparing it now; you'll pay when you pick it up.`
-                  : `Thank you for your order. We're preparing your selections. A receipt was sent to ${order.customer.email}.`
+                  : `Thank you for your order. We're preparing your selections. Keep this page as your receipt: use Print / Save receipt below.`
             }
             orderNumber={order.orderNumber}
             infoLabel={delivering ? "DOORDASH DELIVERY ESTIMATE" : "PICKUP"}
@@ -63,7 +64,7 @@ export default function OrderConfirmationPage() {
               id: l.id,
               name: l.name,
               image: l.image,
-              meta: [l.group, l.size, l.flavor].filter(Boolean).join(" · ") + ` · Qty ${l.quantity}`,
+              meta: [l.group, sizeText(l.size), l.flavor].filter(Boolean).join(" · ") + ` · Qty ${l.quantity}`,
               price: l.unitPrice * l.quantity,
             }))}
             rows={[
@@ -91,7 +92,7 @@ export default function OrderConfirmationPage() {
             ]}
           >
             {payment && (
-              <p style={{ margin: 0, fontSize: "0.8rem", color: "#333" }}>
+              <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--c-ink-3)" }}>
                 {awaitingETransfer ? (
                   <>
                     <strong>Payment: waiting for your e-Transfer.</strong> Send {formatMoney(payment.amount)} to{" "}
@@ -112,7 +113,7 @@ export default function OrderConfirmationPage() {
               </p>
             )}
             {order.events.length > 0 && (
-              <ul style={{ margin: 0, padding: 0, listStyle: "none", fontSize: "0.75rem", color: "#555" }}>
+              <ul style={{ margin: 0, padding: 0, listStyle: "none", fontSize: "0.75rem", color: "var(--c-muted)" }}>
                 {order.events.map((e, i) => (
                   <li key={i}>
                     Event order: {e.eventType || "Event"} · pickup {formatDate(e.pickupDate)}

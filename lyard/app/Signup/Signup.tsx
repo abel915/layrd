@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import { useAuth } from '@/app/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { setPendingVerification, signUpWithEmail } from '@/lib/Auth/firebaseAuth';
-import { ROUTES } from '@/lib/Routes/Routes';
+import { ROUTES, safeNext } from '@/lib/Routes/Routes';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import * as yup from 'yup';
 import styles from './Signup.module.css';
@@ -23,15 +23,20 @@ const schema = yup.object({
     .required('Confirm password is required'),
 });
 
+// ?next=/Bundle/checkout (carried over from the login page)
+const noSubscribe = () => () => {};
+const useSearch = () => useSyncExternalStore(noSubscribe, () => window.location.search, () => '');
+
 export default function SignupForm() {
   const router = useRouter();
+  const next = safeNext(new URLSearchParams(useSearch()).get('next'));
   const [googleError, setGoogleError] = useState('');
   const { user, loading, home } = useAuth();
 
   // Already logged in: no need to sign up.
   useEffect(() => {
-    if (!loading && user) router.replace(home);
-  }, [loading, user, home, router]);
+    if (!loading && user) router.replace(next ?? home);
+  }, [loading, user, next, home, router]);
 
   return (
     <div className={styles.pageContainer}>
@@ -40,7 +45,7 @@ export default function SignupForm() {
         <div className={`${styles.glassCard} ${styles.formCard}`}>
           <div className={styles.cardHeader}>
             <span className={styles.logoText}>LÄYRD</span>
-            <a href="/login" className={styles.loginLink}>
+            <a href={next ? `/login?next=${encodeURIComponent(next)}` : '/login'} className={styles.loginLink}>
               Log in
             </a>
           </div>
@@ -58,7 +63,7 @@ export default function SignupForm() {
                 const email = values.email.trim();
                 const name = values.username.trim();
                 const result = await signUpWithEmail(email, values.password, name);
-                setPendingVerification({ idToken: result.idToken, refreshToken: result.refreshToken, email, name });
+                setPendingVerification({ idToken: result.idToken, refreshToken: result.refreshToken, email, name, next: next ?? undefined });
                 router.push(ROUTES.verify);
               } catch (err) {
                 setStatus(err instanceof Error ? err.message : 'Something went wrong.');
@@ -136,7 +141,7 @@ export default function SignupForm() {
 
                 {/* Social Login Options */}
                 <div className={styles.socialButtons}>
-                  <GoogleButton className={styles.socialBtn} label="Sign up with Google" onError={setGoogleError} />
+                  <GoogleButton className={styles.socialBtn} label="Sign up with Google" next={next} onError={setGoogleError} />
                   {googleError && (
                     <div className={styles.errorText} role="alert">
                       {googleError}
